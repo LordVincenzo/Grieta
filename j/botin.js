@@ -1,0 +1,21 @@
+// Catálogo: las 72 armas, las armaduras y los artefactos, con rareza, poder y runas.
+import { PZ, TXT, ropas, artes, foto } from './puente.js';
+export const RAR = [{ n: 'Común', c: '#c9c2d6', h: 0xc9c2d6 }, { n: 'Rara', c: '#62d58a', h: 0x4fd07c }, { n: 'Épica', c: '#c38bff', h: 0xb070ff }, { n: 'Legendaria', c: '#ffb43d', h: 0xffa62e }];
+export const RUNA = { sed: ['Sed', 'Recuperas 3 % del daño que haces'], prisa: ['Prisa', 'Corres 7 % más rápido'], furia: ['Furia', 'La rabia sube 25 % más rápido'], suerte: ['Suerte', 'Más esencia y mejor botín'], filo: ['Filo', '8 % más de golpes críticos'], temple: ['Temple', 'Recibes 5 % menos daño'] };
+const NF = { acero: 'acero', fuego: 'fuego', hielo: 'hielo', rayo: 'rayo', veneno: 'veneno', grieta: 'grieta' }, NT = { espada: 'Espada', sable: 'Sable', dagas: 'Dagas', mandoble: 'Mandoble', hacha: 'Hacha', mazo: 'Mazo', lanza: 'Lanza', guadana: 'Guadaña', guantes: 'Guantes', baston: 'Bastón', arco: 'Arco', ballesta: 'Ballesta' }, css = c => '#' + c.toString(16).padStart(6, '0');
+// [fuerza, rapidez, alcance, área] de 0 a 5, para la ficha
+export const FICHA = { espada: [2.6, 3.6, 2.4, 2.4], sable: [2, 5, 2, 1.8], dagas: [1.6, 5, 1.2, 1.2], mandoble: [4.4, 1.6, 3.4, 4], hacha: [4, 2, 2.6, 4], mazo: [5, 1.2, 2.8, 4.4], lanza: [2.8, 3, 4, 1.8], guadana: [3.4, 2.4, 3.6, 4.4], guantes: [2, 4.6, 1, 1.4], baston: [2.8, 2.6, 4.4, 3], arco: [2.4, 3, 5, 1.4], ballesta: [3.2, 2.4, 5, 1.8] };
+export const LEJOS = ['arco', 'ballesta', 'baston'];
+export const BASES = {};
+for (const p of PZ) if (p.g === 'Armas') BASES[p.id] = { t: 'arma', tp: p.tp, n: p.n, tipo: NT[p.tp] + ' de ' + NF[p.filo], el: p.filo === 'acero' ? '' : p.filo, col: p.col, css: css(p.col), txt: p.d, h: TXT[p.id].h, e: TXT[p.id].e };
+const AR = { cuero: [6, .02, .06], malla: [18, .07, 0], placas: [34, .12, -.05], acero: [58, .18, -.05], forja: [46, .14, -.02], loba: [30, .08, .06], cuervo: [18, .05, .13], setas: [34, .09, .03], vacio: [28, .08, .05] };
+for (const k in ropas) { const r = ropas[k], [vida, def, vel] = AR[k]; BASES['iria_' + k] = { t: 'armadura', ropa: k, n: r.n, vida, def, vel, pod: r.p, css: r.color ? css(r.color) : '#c9c2d6', txt: r.d.replace(/^Armadura de salida\. /, '') }; }
+for (const k in artes) { const a = artes[k]; BASES['art_' + k] = { t: 'artefacto', art: k, n: a.n, el: a.el, css: css(a.col), cd: a.cd, txt: a.d }; }
+export const ICONO = Object.fromEntries(Object.keys(BASES).map(b => [b, foto(b)]));
+export const TIPO = { arma: 'Armas', armadura: 'Armaduras', artefacto: 'Artefactos' };
+let uid = 1; export const crea = (b, r = 0, p = 1, n = 1, ru) => ({ i: uid++, b, r, p, n, ru: ru || [] }); export const fijaUid = n => { uid = Math.max(uid, n + 1); };
+export const inicial = () => { const it = ['espada_acero', 'arco_acero', 'iria_cuero', 'art_farol'].map(b => crea(b)); return { it, eq: { a1: it[0].i, a2: it[1].i, armadura: it[2].i, r1: it[3].i, r2: 0 } }; };
+// lo de acero es común; lo de elemento empieza en raro; las armaduras con poder, en épico
+export const MIN = b => { const q = BASES[b]; return q.t === 'arma' ? q.el ? 1 : 0 : q.t === 'armadura' ? q.pod ? 2 : 0 : 1; }, MAX = b => BASES[b].t === 'arma' && !BASES[b].el || BASES[b].t === 'armadura' && !BASES[b].pod ? 1 : 3;
+export function sortea(R, dif = 1, suerte = 0, min = 0, tipo, el) { const k = R() - suerte * 0.022 - (dif - 1) * 0.011; let r = Math.max(min, k < 0.006 ? 3 : k < 0.09 ? 2 : k < 0.4 ? 1 : 0); const t = tipo || (R() < 0.5 ? 'arma' : R() < 0.5 ? 'armadura' : 'artefacto'); let L = Object.keys(BASES).filter(b => BASES[b].t === t && MIN(b) <= r && MAX(b) >= r); if (!L.length) { r = 1; L = Object.keys(BASES).filter(b => BASES[b].t === t && MIN(b) <= 1 && MAX(b) >= 1); } if (el && R() < 0.5) { const q = L.filter(b => BASES[b].el === el); if (q.length) L = q; } const b = L[Math.floor(R() * L.length)], ks = Object.keys(RUNA), ru = []; while (ru.length < r) { const x = ks[Math.floor(R() * ks.length)]; if (!ru.includes(x)) ru.push(x); } return crea(b, r, dif, 1, ru); }
+export const poder = o => Math.round(10 * (10 + o.p * 4) * (1 + o.r * 0.22) * (1 + (o.n - 1) * 0.1)), precio = o => Math.round((8 + o.r * 11) * (1 + (o.p - 1) * 0.5)), desarme = o => 3 + o.r * 4 + (o.n - 1) * 9;

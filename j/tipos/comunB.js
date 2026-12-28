@@ -1,0 +1,33 @@
+// Ayudas compartidas por mandoble, hacha y lanza.
+export const util = T => {
+  const { E, THREE, V3, S, C, PI, cl, mz, ss, az, PAL, w, vivo, toma, deja, luna, raya, llama, estalla, pol, VIVE, hiere, lanza, cercaDe, local, yawF, con, chispa, aro, X } = T;
+  const ARR = new V3(0, 1, 0), apunta = d => new THREE.Quaternion().setFromUnitVectors(ARR, d.clone().normalize()), gy = a => new THREE.Quaternion().setFromAxisAngle(ARR, a), gx = a => new THREE.Quaternion().setFromAxisAngle(new V3(1, 0, 0), a), gz = a => new THREE.Quaternion().setFromAxisAngle(new V3(0, 0, 1), a);
+  // el arma sale de la mano durante d segundos
+  const suelta = d => { const m = E.armas[0]; if (m) vivo(d, () => { m.malla.visible = false; }, () => { m.malla.visible = true; }); };
+  const pone = (m, p, q, s = 1, dis = 0) => { if (!m) return; m.mat.uniforms.dis.value = dis; m.posa({ raiz: { p: [p.x, p.y, p.z], q, s } }); };
+  // dirección local a dirección del mundo
+  const dir = (F, x, y, z) => w(F, x, y, z).sub(w(F, 0, 0, 0));
+  const vuela = (F, q, x, y, z, g = 6) => { const v = dir(F, x, 0, z); lanza(q, v.x, y, v.z, g); };
+  // el grupo que tiene al frente (o el punto de muestra)
+  const grupo = (F, z0 = 120, r = 240) => { const L = cercaDe(F.x, F.z, r).filter(q => Math.abs(Math.atan2(...local(F, q))) < 1.15); if (X.demo() || !L.length) return w(F, 0, 0, z0); return new V3(L.reduce((s, q) => s + q.x, 0) / L.length, 0, L.reduce((s, q) => s + q.z, 0) / L.length); };
+  const orden = (F, r = 260) => cercaDe(F.x, F.z, r).map(q => { const [x, z] = local(F, q); return [Math.hypot(x, z) + Math.abs(Math.atan2(x, z)) * 60, q]; }).sort((a, b) => a[0] - b[0]).map(a => a[1]);
+  const despues = (t, f) => vivo(Math.max(.02, t), () => {}, f);
+  const zig = (a, b, col, n = 7, am = 9, g = 2.4, d = .22) => con(null, () => chispa(a, b, col, n, am, g, d));
+  const anillo = (p, r0, r1, d, col, i = 2) => con(null, () => aro(p.x, p.z, r0, r1, d, col, 0, i));
+  return { apunta, gy, gx, gz, suelta, pone, dir, vuela, grupo, orden, despues, zig, anillo };
+};
+// clavar la hoja hacia abajo con las dos manos: d total, golpe en t
+export const clava = (K, y = 70, t = .7, hold = 1, m = {}) => { const { G, QG } = K, f = t + hold; return G(f + .8, f + .4, [t], null, null, { h: [[0, [-10, 54, 15]], [t * .5, [-9, y + 12, 17]], [t * .8, [-8, y + 14, 20]], [t, [-6, y, 24]], [f, [-6, y - 1, 24]], [f + .34, [-13, 58, 15]], [f + .8, [-12, 50, 16]]], b: [[0, [-.3, .85, .1]], [t * .3, [-.75, .4, .5]], [t * .55, [-.5, -.6, .65]], [t * .8, [-.12, -1, .22]], [t, [0, -1, .1]], [f, [0, -1, .1]], [f + .22, [-.6, -.5, .6]], [f + .42, [-.7, .35, .6]], [f + .8, [-.35, .85, .1]]], tor: [[0, -4], [t * .7, -12], [t, 4], [f, 4], [f + .8, 0]], inc: [[0, 1], [t * .75, -12], [t, 16], [f, 14], [f + .8, 3]], aga: [[0, 2], [t * .75, 0], [t, 8], [f, 7], [f + .8, 2]], cx: [[0, 0], [t * .7, -8], [t, 8], [f, -4], [f + .8, 0]], dw: 1, pr: [-11, 6, -24], pl: [11, -6, 24] }, { ...QG, ...m }); };
+// alzar el arma, sostener y bajar: golpes en los tiempos dados; el último es el que baja
+export const alza2 = (K, hits, y = .4, m = {}) => { const { G, QG } = K, u = hits[hits.length - 1], t = hits[0]; return G(u + 1, u + .6, hits, null, null, { h: [[0, [-10, 56, 15]], [t * .4, [-15, 50, 14]], [t, [-15, 78, 17]], [u - .24, [-15, 82, 14]], [u - .1, [-9, 70, 23]], [u, [-5, 50, 23]], [u + .4, [-5, 49, 22]], [u + 1, [-11, 50, 16]]], b: [[0, [-.3, .9, .1]], [t * .4, [-.55, .7, .45]], [t, [-.3, .95, .05]], [u - .24, [-.25, .85, -.5]], [u - .1, [-.05, .7, .75]], [u, [0, y, 1]], [u + .4, [0, y, 1]], [u + 1, [-.35, .85, .2]]], tor: [[0, -6], [t * .4, -18], [t, 6], [u - .24, -8], [u, 6], [u + 1, 0]], inc: [[0, 2], [t * .4, 15], [t, -11], [u - .24, -15], [u, 26], [u + .4, 24], [u + 1, 4]], aga: [[0, 2], [t * .4, 11], [t, 0], [u - .24, 0], [u, 11], [u + .4, 10], [u + 1, 2]], cx: [[0, 0], [t, -18], [u - .24, -18], [u, 6], [u + 1, 0]], dw: 1, pr: [-10, 12, -14], pl: [11, -8, 24] }, { ...QG, ...m }); };
+// corte hacia arriba sin agacharse tanto, para hojas largas
+export const sube = (K, k, m = {}) => K.R({ ...K.subida, c: { ...K.subida.c, aga: [[0, 4], [.16, 5], [.36, 0], [.5, -2], [.86, 1]], h: [[0, [-10, 50, 13]], [.16, [-17, 50, 9]], [.28, [-10, 52, 21]], [.36, [-6, 59, 24]], [.46, [-6, 73, 17]], [.6, [-8, 80, 8]], [.86, [-10, 54, 15]]], b: [[0, [-.6, .1, -.5]], [.16, [-.78, -.16, -.6]], [.24, [-.55, -.6, .3]], [.3, [-.1, -.36, .93]], [.36, [.1, .3, .95]], [.46, [.2, .95, .3]], [.6, [.2, .85, -.5]], [.86, [-.2, .9, 0]]] } }, k, m);
+// golpe que cae o sube de frente: pega dos veces casi juntas, así pesa más (no usar en barridas: con dos golpes giran)
+export const fuerte = A => ({ ...A, hit: A.hit.flatMap(t => [t, t + .045]) });
+// salto con el arma en alto sin que la mano izquierda se suelte
+export const saltoB = (K, y, k = 1, m = {}) => K.R(K.R(K.saltoY(y), 1, { c: { h: [[0, [-9, 56, 16]], [.16, [-12, 71, 17]], [.4, [-12, 78, 17]], [.5, [-9, 68, 22]], [.57, [-4, 51, 22]], [.84, [-4, 52, 21]], [1.2, [-10, 49, 16]]], b: [[0, [-.3, .9, .05]], [.16, [-.2, .85, -.4]], [.4, [-.1, .82, -.55]], [.5, [0, .72, .7]], [.57, [0, y, 1]], [.84, [0, y, 1]], [1.2, [-.3, .85, .3]]] } }), k, m);
+// tajos en diagonal: del hombro derecho a la cadera izquierda, y al revés
+export const tajoD = (K, k = 1, m = {}) => K.R(K.R(K.barrD, 1, { c: { h: [[0, [-14, 55, 11]], [.2, [-17, 70, 5]], [.31, [-13, 67, 16]], [.4, [-5, 53, 22]], [.5, [2, 45, 19]], [.66, [4, 45, 15]], [.92, [-4, 48, 16]]], b: [[0, [-.5, .7, -.1]], [.2, [-.5, .72, -.55]], [.31, [-.5, .85, .35]], [.4, [-.08, .3, 1]], [.5, [.5, -.38, .78]], [.66, [.72, -.45, .4]], [.92, [.2, .7, .6]]], inc: [[0, 0], [.2, -9], [.4, 19], [.55, 21], [.92, 5]], aga: [[0, 1], [.2, 0], [.4, 8], [.6, 9], [.92, 3]] } }), k, m);
+export const tajoI = (K, k = 1, m = {}) => K.R(K.R(K.barrI, 1, { c: { h: [[0, [3, 48, 15]], [.16, [3, 63, 14]], [.28, [1, 65, 19]], [.36, [-5, 54, 22]], [.46, [-11, 47, 19]], [.6, [-14, 46, 13]], [.9, [-12, 51, 14]]], b: [[0, [.7, .2, .3]], [.16, [.5, .8, -.35]], [.28, [.4, .88, .3]], [.36, [.05, .28, 1]], [.46, [-.5, -.32, .8]], [.6, [-.75, -.35, .35]], [.9, [-.5, .8, .1]]], inc: [[0, 8], [.16, -7], [.36, 17], [.52, 18], [.9, 3]], aga: [[0, 4], [.16, 1], [.38, 8], [.55, 8], [.9, 2]] } }), k, m);
+// mazazo de frente con las manos más juntas al pecho: la izquierda llega siempre al mango
+export const mazaB = (K, y, k = 1, m = {}) => K.R(K.R(K.mazazoY(y), 1, { c: { h: [[0, [-9, 57, 16]], [.24, [-12, 75, 17]], [.36, [-12, 78, 17]], [.42, [-9, 67, 22]], [.48, [-4, 51, 22]], [.76, [-4, 52, 21]], [1.12, [-10, 49, 16]]], b: [[0, [-.25, .9, .1]], [.24, [-.15, .82, -.45]], [.36, [-.1, .82, -.55]], [.43, [0, .68, .72]], [.49, [0, y, 1]], [.76, [0, y, 1]], [1.12, [-.3, .85, .3]]] } }), k, m);
