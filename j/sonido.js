@@ -16,7 +16,7 @@ export function audio() {
     const ac = son.ac = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }), g = (v, a) => { const q = ac.createGain(); q.gain.value = v; q.connect(a); return q; };
     const lim = ac.createDynamicsCompressor(); Object.entries({ threshold: -9, knee: 6, ratio: 9, attack: 0.002, release: 0.14 }).forEach(([k, v]) => { lim[k].value = v; }); lim.connect(ac.destination);
     son.m = son.c.ge = g(nivel('ge'), lim); for (const c of ['mu', 'am', 'go', 'en', 'av']) son.c[c] = g(nivel(c), son.m); son.gp = g(4, son.c.am); son.lp = ac.createBiquadFilter(); son.lp.type = 'lowpass'; son.lp.frequency.value = 20000; son.lp.Q.value = 0.4; son.du = g(1, son.lp); son.lp.connect(son.c.mu);
-    fetch('s/efectos.json').then(r => r.json()).then(j => { son.ix = j; }); baja('efectos_g').then(b => { son.b.g = b; baja('efectos_e').then(q => { son.b.e = q; }); });
+    fetch('s/efectos.json').then(r => r.json()).then(j => { son.ix = j; }); baja('efectos_g').then(b => { son.b.g = b; baja('efectos_e').then(q => { son.b.e = q; }); baja('efectos_j').then(q => { son.b.j = q; }); });
   } catch (e) { son.ac = null; }
 }
 const ult = {}, toma = {};

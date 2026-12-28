@@ -55,7 +55,7 @@ export class Actor {
     else if (this.cola > 0 && (!a || a.t >= a.A.sig)) { const L = W.combo; let A, kk; if ((!a || a.A.esq) && mag > .5 && (this.vel > G.v * .75 || a) && W.carrera) { A = W.carrera; this.n = W.trasC || 0; kk = 'C'; } else { if (!a || a.A.esq) this.n = 0; A = L[this.n % L.length]; kk = 'g' + (this.n % L.length + 1); this.n = (this.n + 1) % L.length; } this.cola = 0; this.empieza(A, 0, kk); a = this.acc; }
     else if (a && (a.t >= a.A.d || (mag > .1 && a.t > a.A.sig + .04))) { if (a.t > a.A.sig + .12) this.n = 0; const esq = a.A.esq; this.acc = a = null; this.cambia(esq ? .11 : .17); }
     // velocidad
-    const f = a ? a.A.esq ? 0 : a.A.mov ?? .72 : 1; let dx = ent.x * G.v * f, dz = ent.z * G.v * f; const ax0 = this.vx, az0 = this.vz;
+    const f = a ? a.A.esq ? 0 : a.A.mov9 && a.t > a.A.hit[0] + .1 ? a.A.mov9 : a.A.mov ?? .72 : 1; let dx = ent.x * G.v * f, dz = ent.z * G.v * f; const ax0 = this.vx, az0 = this.vz;
     if (a) { a.t += dt; const A = a.A; if (A.ade) { const y = A.esq ? a.dir : this.yaw * D2, q = cr(a.t, ...A.ade), d = (q - a.ade); a.ade = q; const k = A.esq ? 1 : 1 - this.m * .8, vv = dt > 1e-5 ? d / dt * k : 0; if (A.esq) { dx = S(y) * vv; dz = C(y) * vv; } else { dx += S(y) * vv; dz += C(y) * vv; } if (A.esq || this.m < .5) { this.vx = dx; this.vz = dz; } } for (let i = a.ev; i < A.hit.length; i++) if (a.t >= A.hit[i]) { a.ev = i + 1; this.hits.push(i); } }
     const kv = 1 - Math.exp(-dt * (mag > .1 ? 11 : 13)); this.vx += (dx - this.vx) * kv; this.vz += (dz - this.vz) * kv; this.x += this.vx * dt; this.z += this.vz * dt; const v = this.vel = Math.hypot(this.vx, this.vz), rn = cl(v / G.v);
     // hacia dónde mira
