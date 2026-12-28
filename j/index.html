@@ -400,6 +400,30 @@ body[data-modo=pausa] #nums{opacity:0}
 #vit,#centro,#armas,#der>*,#sM,#obj,#joy,#bA{contain:layout style}
 .tac #sK::after,.tac #sI::after{min-width:17px!important;height:17px!important;font-size:12px!important;line-height:17px!important;padding:0 3px!important}.tac #sK::after{top:-5px!important;right:-5px!important}
 #vit.lista .vf,#vit.poca .vh{animation:none}#vit.lista .vf>span,#vit.poca .vh>span{animation:br9 .8s infinite}
+/* ================= todo centrado y en bloques parejos ================= */
+/* PC: armas y golpes | retrato | rabia, poción y artefactos */
+body:not(.tac) #vit{left:50%;translate:-50% 0;bottom:10px;width:678px;height:126px;display:grid;grid-template-columns:1fr 120px 1fr;align-items:start;gap:0}
+body:not(.tac) .vb{display:contents}body:not(.tac) .vl{grid-area:1/2;margin:3px 0 0}body:not(.tac) .vh{grid-area:1/1;height:39px;margin:4px -12px 0 0}body:not(.tac) .vf{grid-area:1/3;width:auto;height:39px;margin:4px 0 0 -12px;border-image-source:var(--m-barra)}
+body:not(.tac) .vh>span{transform:scaleX(-1)}body:not(.tac) .vh b{left:0;right:12px;text-align:center}body:not(.tac) .vh q{right:auto;left:8px}body:not(.tac) .vf b{left:12px;right:0;text-align:center;font-size:19px}
+body:not(.tac) .vx{position:absolute;left:50%;bottom:0;translate:-50% 0;width:78px;height:6px;margin:0;z-index:4}body:not(.tac) .vl i{bottom:7px}
+body:not(.tac) .vp{right:auto;left:50%;translate:-50% 0;top:-20px;z-index:3}
+body:not(.tac) #centro{left:calc(50% - 270px);bottom:12px;gap:3px}body:not(.tac) #sR{margin-right:123px}
+body:not(.tac) #armas{left:calc(50% - 339px);bottom:12px;width:66px;height:66px;display:block}body:not(.tac) .pend.on{position:absolute;inset:0;width:66px;height:66px}body:not(.tac) .pend:not(.on){position:absolute;z-index:2;left:-19px;bottom:-5px;width:40px;height:40px;filter:none}body:not(.tac) #kX{left:-19px;top:auto;bottom:29px;translate:none;z-index:3;font-size:12px;padding:1px 5px}
+body:not(.tac) #bens{left:calc(50% - 339px);bottom:128px;max-width:270px}body:not(.tac) #noH{bottom:150px}body:not(.tac) #racha9{bottom:158px}body:not(.tac) #imb9{bottom:190px}
+/* PC, arriba a la derecha: un solo bloque del ancho del mapa */
+body:not(.tac) #der{right:18px;top:178px;width:214px;display:grid!important;grid-template-columns:1fr 1fr;grid-auto-rows:42px;gap:4px}
+body:not(.tac) #der>.piedra{position:relative;width:auto;height:42px;box-sizing:border-box;border:6px solid transparent;border-image:var(--m-losa) 3 fill/6px stretch;background:none;padding:0 2px;font-size:17px;line-height:1;gap:7px;display:flex;justify-content:center;align-items:center;min-width:0}body:not(.tac) #der>button.piedra:hover{border-image-source:var(--m-losaV);background:none}body:not(.tac) #der .mo{width:32px;height:32px;flex:none}body:not(.tac) #der>button kbd{position:static;translate:none}body:not(.tac) #der>#bP{display:none!important}body:not(.tac) #der>button::after{right:-7px;top:-9px}
+/* celular: tres botones y las monedas forman un rectángulo de la altura del mapa */
+.tac #der>#sI.piedra,.tac #der>#sK.piedra,.tac #der>#bP.piedra{top:6px}.tac #der>#sI.piedra{right:calc(var(--d) + 220px)}.tac #der>#sK.piedra{right:calc(var(--d) + 174px)}.tac #der>#bP.piedra{right:calc(var(--d) + 128px)}
+.tac #der>.piedra:not(#sI):not(#bP):not(#sK){top:54px;width:66px;height:44px;box-sizing:border-box;padding:0;justify-content:center;font-size:15px}.tac #der>.piedra:nth-child(1){right:calc(var(--d) + 198px)}.tac #der>.piedra:nth-child(2){right:calc(var(--d) + 128px)}
+.tac #vit{width:min(290px,32vw)}.tac #aviso,.tac #noH{max-width:min(250px,25vw)}.tac #obj{max-width:25vw}
+@media(max-width:700px){.tac #vit{width:210px}.tac .vp{display:none}}
+body:not(.tac) #der>button.piedra{width:auto!important;height:42px!important;border:6px solid transparent!important;border-image:var(--m-losa) 3 fill/6px stretch!important;background:none!important}body:not(.tac) #der>button.piedra:hover{border-image-source:var(--m-losaV)!important}
+.tac #der>.piedra:not(#sI):not(#bP):not(#sK){font-size:13.5px;gap:3px}.tac #der>.piedra>i{scale:.85}
+.tac{--vw:min(290px,32vw);--li:calc(100vw - var(--e) - var(--d) - 266px - var(--vw))}@media(max-width:700px){.tac{--vw:210px}}
+.tac #vit{width:var(--vw)}.tac #obj,.tac #aviso,.tac #noH{left:calc(var(--e) + var(--vw) + var(--li)*.5);max-width:min(250px,calc(var(--li) - 12px))}.tac #obj .tit{text-wrap:balance;line-height:1}
+@media(max-width:700px){.tac #obj .tit{font-size:16px}.tac #nvl{font-size:11px}}
+.tac #obj #capB{width:calc(var(--li) - 10px)!important;height:22px!important;margin:3px 0 0 50%!important;translate:-50% 0}.tac #obj:has(#capB:not([hidden])){max-width:none;width:calc(var(--li) - 10px)}
 #menu{background:linear-gradient(90deg,#0f0c1ee8,#0f0c1e9c 30%,#0f0c1e00 56%),linear-gradient(0deg,#0f0c1e99,transparent 26%)!important}
 #menu #me9{left:max(clamp(24px,6.4vw,104px),env(safe-area-inset-left));top:0;translate:none;height:100%;width:min(440px,44vw);padding:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0}
 #menu #me9 h1{position:relative;width:max-content;font-size:clamp(76px,min(13.5vw,27vh),196px);line-height:.92;margin:0 0 clamp(16px,4.4vh,40px) -.03em;color:#fff3dc;text-shadow:none;isolation:isolate}#menu h1 i{display:block;font-style:normal;padding:.06em .05em .1em .03em;filter:drop-shadow(0 4px 0 #1b1326)}#menu h1 i:nth-child(1){clip-path:polygon(-5% -20%,105% -20%,105% 29.8%,92% 31.8%,81% 42.8%,71% 37.8%,59% 49.8%,50% 44.8%,39% 54.8%,29% 49.8%,18% 60.8%,10% 55.8%,-5% 64.8%);transform:translate(-.006em,-.014em)}#menu h1 i:nth-child(2){position:absolute;inset:0;clip-path:polygon(-5% 67.2%,10% 58.2%,18% 63.2%,29% 52.2%,39% 57.2%,50% 47.2%,59% 52.2%,71% 40.2%,81% 45.2%,92% 34.2%,105% 32.2%,105% 130%,-5% 130%);transform:translate(.012em,.02em);color:#ecd9c4}
