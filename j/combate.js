@@ -178,8 +178,13 @@ Object.assign(PISTAS, PIS); BASE.mazo.pts = PTS.mazo; BASE.guadana.pts = PTS.gua
 for (const id in HB) { const q = HB[id]; q.hab.hb = 'h'; q.esp.hb = 'e'; Object.assign(ARMAS[id], q); }
 
 { const A = actos(K); for (const id in A) Object.assign(FORMAS[id], A[id]); ARMAS.antes = { ...ARMAS.guantes_fuego, hab: { ...clama(K), hb: 'h' } }; }
+export const GES2 = { lumbra: 'hielo', bordon: 'fuego' };
+export const SET2 = { lumbra: { espada: ['hielo', 'grieta'], sable: ['grieta', 'hielo'], dagas: ['rayo', 'hielo'], guantes: ['hielo', 'rayo'], mandoble: ['hielo', 'grieta'], hacha: ['grieta', 'hielo'], lanza: ['rayo', 'hielo'], mazo: ['hielo', 'rayo'], guadana: ['grieta', 'hielo'], arco: ['hielo', 'rayo'], ballesta: ['rayo', 'hielo'], baston: ['grieta', 'hielo'] }, bordon: { espada: ['fuego', 'rayo'], sable: ['rayo', 'fuego'], dagas: ['rayo', 'fuego'], guantes: ['fuego', 'rayo'], mandoble: ['rayo', 'fuego'], hacha: ['veneno', 'fuego'], lanza: ['fuego', 'rayo'], mazo: ['fuego', 'rayo'], guadana: ['rayo', 'fuego'], arco: ['fuego', 'rayo'], ballesta: ['fuego', 'veneno'], baston: ['rayo', 'fuego'] } };
 export const VELM = { espada: ['fuego', 'grieta'], sable: ['grieta', 'fuego'], dagas: ['rayo', 'grieta'], guantes: ['grieta', 'fuego'], mandoble: ['fuego', 'grieta'], hacha: ['veneno', 'grieta'], lanza: ['grieta', 'rayo'], mazo: ['grieta', 'fuego'], guadana: ['hielo', 'grieta'], arco: ['veneno', 'grieta'], ballesta: ['grieta', 'fuego'], baston: ['hielo', 'grieta'] };
 export const deFilo = (t, f) => t === 'espada' ? f : t + '_' + f;
 const CQ9 = clipsQ(K);
 for (const t in VELM) { const [a, b] = VELM[t].map(f => ARMAS[deFilo(t, f)]); ARMAS[t + '_velmora'] = { ...a, hab: { ...CQ9[t], hb: 'h' }, esp: { ...b.esp } }; const A = PISTAS[deFilo(t, VELM[t][0])], B = PISTAS[deFilo(t, VELM[t][1])]; PISTAS[t + '_velmora'] = { ...A, ...(B?.S ? { S: B.S } : { S: undefined }), H: PQ9[t] }; }
+for (const s in SET2) for (const t in SET2[s]) { const [a, b] = SET2[s][t].map(f => ARMAS[deFilo(t, f)]), g = ARMAS[deFilo(t, GES2[s])]; ARMAS[t + '_' + s] = { ...a, hab: { ...(g.hab || a.hab), hb: 'h' }, esp: { ...b.esp } }; const A = PISTAS[deFilo(t, SET2[s][t][0])], B = PISTAS[deFilo(t, SET2[s][t][1])], G = PISTAS[deFilo(t, GES2[s])]; PISTAS[t + '_' + s] = { ...A, ...(B?.S ? { S: B.S } : { S: undefined }), H: G?.H }; }
 for (const L of [ARMAS, FORMAS]) for (const id in L) L[id].pistas = L[id].molde ? { ...PISTAS[L[id].molde], ...PISTAS[id] } : PISTAS[id];
+// ninguna habilidad clava los pies: se lanzan caminando
+for (const L of [ARMAS, FORMAS]) for (const id in L) for (const [k, m] of [['hab', .82], ['esp', .7], ['def', .6]]) { const A = L[id][k]; if (A && (A.mov ?? .72) < m) A.mov = m; }
