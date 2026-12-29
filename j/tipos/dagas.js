@@ -5,7 +5,7 @@ export const piezas = {
   hielo: ['Carámbanos', 'Dos sai de hielo. Cuatro cortes alternados y uno cruzado.'],
   rayo: ['Chispazos', 'Dos rayos macizos. Pica dos veces, cruza tres y termina girando.'],
   veneno: ['Aguijones', 'Colas de alacrán con garfio. Corta y pincha con las dos a la vez.'],
-  grieta: ['Media Sombra', 'Hojas partidas por una grieta. Cierra en tijera, abre, pica dos veces y se clava desde el salto.'] };
+  grieta: ['Media Sombra', 'Hojas partidas por una grieta. Cruza, devuelve, cierra en tijera, gira en el aire y cae abriendo la grieta.'] };
 export const textos = {
   fuego: { h: ['Ascuas clavadas', 'Lanza cinco dagas que se clavan y explotan una por una.'], e: ['Pirotecnia', 'Lanza una daga al cielo. Revienta y cada chispa busca a un enemigo.'] },
   hielo: { h: ['Clavo de hielo', 'Clava los pies de tres enemigos y al recoger las dagas los atraviesa.'], e: ['Corona', 'Diez dagas de hielo giran sobre ella y salen disparadas una tras otra.'] },
@@ -60,7 +60,7 @@ export const armas = ({ G, R, M, une, dgD, dgI, dgX: dgX0, dgG, HB, QG }) => {
     hielo: { combo: [R(dgD, .94), R(dgI, .94), R(dgD, .88), R(dgI, .88), dgX], carrera: carB, hab: recoge, esp: alto(3, [.52]) },
     rayo: { combo: [R(alterna, .86), R(dgD, .8), R(dgI, .8), R(dgX, .84), R(dgG, .88)], carrera: carG, hab: une(una, R(dgX, 1), .86, { ...QG, d: 1.7 }), esp: tira(1) },
     veneno: { combo: [dgD, R(punz, .95), dgI, R(punz, 1.1)], carrera: carPar, hab: R(punz, 1.5, { ...QG, ade: null, d: 1.2, sig: .9 }), esp: humo },
-    grieta: { combo: [tijera, abre, alterna, clava], carrera: M(carB), hab: g.hab, esp: g.esp } }; };
+    grieta: { combo: [R(dgD, .94), R(dgI, .94), tijera, R(dgG, .88), clava], carrera: M(carB), hab: g.hab, esp: g.esp } }; };
 
 export const habs = T => { const { H, X, E, THREE, V3, S, C, PI, D2, cl, mz, ss, az, PAL, parte, aro, chispa, con, Y, yawF, F0, w, vivo, toma, deja, calco, luna, raya, llama, estalla, pol, VIVE, hiere, lanza, pon, cercaDe, local, caeRayo, encierra, bz, copia } = T;
   const Q = THREE.Quaternion, UP = new V3(0, 1, 0), ZZ = new V3(0, 0, 1);
@@ -72,7 +72,7 @@ export const habs = T => { const { H, X, E, THREE, V3, S, C, PI, D2, cl, mz, ss,
   const lente = (a, b, g, c, n = 9) => { for (let i = 0; i < n; i++) raya(a.clone().lerp(b, i / n), a.clone().lerp(b, (i + 1) / n), g * Math.max(.18, S((i + .5) / n * PI)), c); };
   const pecho = (q, y = 46) => new V3(q.x, y, q.z);
   // las sombras de la grieta van en morado: se tiñen ellas, sus hojas y la media luna de sus cortes
-  const tine = d => vivo(d, () => { for (const c of H.clones) { c.m.mat.uniforms.tono.value.set(.62, .22, 1.35, .82); for (const k of c.d) k?.mat.uniforms.tono.value.set(1.25, .45, 2.3, .9); } for (const q of H.capas) { const u = q.luna && q.m.material.uniforms; if (u && u.b.value === PAL.menta[7]) { u.a.value = PAL.alma[0]; u.b.value = PAL.alma[7]; u.c.value = PAL.alma[16]; } } });
+  const tine = d => vivo(d, () => { for (const c of H.clones) { c.m.mat.uniforms.tono.value.set(.62, .22, 1.35, .82); for (const k of c.d) k?.mat.uniforms.tono.value.set(1.25, .45, 2.3, .9); } for (const q of H.capas) { const u = q.luna && q.m.material.uniforms; if (u && u.a && u.b && u.c && u.b.value === PAL.menta[7]) { u.a.value = PAL.alma[0]; u.b.value = PAL.alma[7]; u.c.value = PAL.alma[16]; } } });
   return {
     fuego: {
       h: { 0: F => { X.tiembla(.25); const L = blancos(F, 5, 200, .85); for (let i = 0; i < 5; i++) { const a = (i - 2) * .3, q = L.length ? L[i % L.length] : null, b = q ? pecho(q, 34 + i * 7).add(new V3(az(9, -9), 0, az(9, -9))) : w(F, S(a) * 150, 4, C(a) * 150), de = w(F, (i - 2) * 6, 54, 26), T_ = de.distanceTo(b) / 620, off = q ? b.clone().sub(new V3(q.x, 0, q.z)) : null; b.addScaledVector(b.clone().sub(de).normalize(), -12);
