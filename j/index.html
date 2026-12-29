@@ -451,5 +451,12 @@ body:has(#ver9) #nuM{bottom:30px}
 body:not(.tac) #menu nav button:is(:hover,:focus-visible){translate:none;padding-left:18px}body:not(.tac) #menu nav button:is(:hover,:focus-visible)::before{translate:0 -50%}
 .boton:hover{transform:none}.oferta:hover:enabled,.oferton:hover{translate:none;scale:1.025}.gancho:hover{translate:none;scale:1.05}.oferta,.oferton,.gancho{transition:scale .15s,filter .15s}
 #pausa .boton{transform-origin:0 50%}#pausa .boton:is(:hover,:focus-visible){translate:none;scale:1.03}#pausa #paA .boton{transform-origin:50% 50%}#pausa #paA .boton:hover{translate:none;scale:1.05}
+.rr9{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible;pointer-events:none;display:none;z-index:1}.rr9 path{fill:none;stroke-linecap:butt;stroke-linejoin:miter}.rr9 .f{stroke:#120d1e;stroke-width:6}.rr9 .v{stroke:#8f7bd0;stroke-width:3.4}.tac .rr9 .cu,body:not(.tac) .rr9 .oc,#relC .rr9 .cu{display:none}#relC .rr9 .oc{display:block!important}
+#armas:is([data-rel=carga],[data-rel=lista],[data-rel=ya]) .pend:not(.on) .rr9{display:block}#armas[data-rel=lista] .rr9 .v{stroke:#ffc94d}#armas[data-rel=ya] .rr9 .v,#relC .rr9 .v{stroke:#fff3b8;stroke-width:5}#armas[data-rel=ya] .rr9 .f,#relC .rr9 .f{stroke:#a3440f;stroke-width:9}
+body:not(.tac) #armas .rel9::after{content:none}
+#relC{position:absolute;left:0;top:0;z-index:4;width:0;height:0;pointer-events:none}#relC[hidden]{display:none}#relC>*{position:absolute}#relC img{left:-17px;top:-44px;width:34px;height:34px;object-fit:cover;image-rendering:pixelated;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}#relC .rr9{display:block;inset:auto;left:-22px;top:-49px;width:44px;height:44px}#relC kbd{left:15px;top:-54px;min-width:20px;height:20px;box-sizing:border-box;padding:3px 5px;border-radius:4px;background:#f6ead2;color:#241d38;font:800 14px/1 'Alegreya Sans',sans-serif;text-align:center;box-shadow:0 2px 0 #9d8c74}#relC b{left:0;top:-70px;translate:-50% 0;font:800 16px/1 'Alegreya Sans',sans-serif;color:#ffe9a8;text-shadow:0 0 3px #1b1326,0 0 3px #1b1326,0 2px 0 #1b1326;white-space:nowrap}
+.tac #relC kbd{display:none}.tac #relC img{width:28px;height:28px;left:-14px;top:-38px}.tac #relC .rr9{width:36px;height:36px;left:-18px;top:-42px}.tac #relC b{top:-59px;font-size:13px}body.cine #relC,.mapon #relC{display:none}
+.tac #armas .rel9::after{z-index:3;color:#fff;text-shadow:0 0 3px #1b1326,0 0 3px #1b1326,0 0 4px #1b1326,0 1px 2px #000}
+body:not(.tac) #armas .pend:not(.on){bottom:1px;left:-22px}
 </style>
 </body></html>
