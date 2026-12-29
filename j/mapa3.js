@@ -3,7 +3,7 @@ import { THREE, rng } from './base.js';
 import { planoPiso, FIN, NP } from './pisos.js';
 import { MUNDOS } from './islas.js';
 import { orden, paraje } from './parajes.js';
-import { Jefe, JEFES, DEL } from './jefes.js';
+import { Jefe, JEFES, DEL, jefeDe } from './jefes.js';
 export const sc3 = new THREE.Scene(), cam3 = new THREE.PerspectiveCamera(30, 1.6, 0.5, 220);
 const sol = new THREE.DirectionalLight(0xffffff, 3), hem = new THREE.HemisphereLight(0xffffff, 0x555566, 1.2), bola = new THREE.BoxGeometry(1, 1, 1), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), EU = new THREE.Euler(), V = (x, y, z) => new THREE.Vector3(x, y, z), C = new THREE.Color();
 sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); Object.assign(sol.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 46 }); sol.shadow.bias = -0.002; sol.shadow.normalBias = 0.03; sc3.add(sol, sol.target, hem); sc3.background = new THREE.Color(0x141a30); sc3.fog = new THREE.Fog(0x141a30, 30, 80);
@@ -43,7 +43,7 @@ const sitio = i => V((i - 1) * DX, -Math.abs(i) * 0.2, -i * 1.6);
 export function arma3(w, sem, pel) {
   if (est.w === w && est.sem === sem && est.pel === pel) return est.L; for (const d of est.L) { sc3.remove(d.g); d.g.traverse(o => { if (o.isInstancedMesh) { o.dispose(); o.material.dispose(); } }); } if (est.jefe) sc3.remove(est.jefe.raiz);
   const nuevo = est.w !== w || est.sem !== sem || est.i > 2; Object.assign(est, { w, sem, pel, L: datos(w, sem, pel) }); est.L.forEach((d, i) => { d.g = isla(d); d.g.position.copy(sitio(i)); sc3.add(d.g); }); if (nuevo) est.i = 0;
-  const J = (est.js ||= {})[w] ||= new Jefe(DEL[w]), d = est.L[2], F = d.ISLAS.find(I => I.id === 'fin'); est.jefe = J; J.raiz.position.set((F.cx - d.ox) * K, 0, (F.cz - d.oz) * K).add(sitio(2)); J.raiz.scale.setScalar(K * 2.5); J.yaw = 0.785; J.base = J.raiz.position.y; J.play(w === 2 ? 'ruge' : 'ruge'); sc3.add(J.raiz);
+  const J = (est.js ||= {})[jefeDe(w, sem)] ||= new Jefe(jefeDe(w, sem)), d = est.L[2], F = d.ISLAS.find(I => I.id === 'fin'); est.jefe = J; J.raiz.position.set((F.cx - d.ox) * K, 0, (F.cz - d.oz) * K).add(sitio(2)); J.raiz.scale.setScalar(K * 2.5); J.yaw = 0.785; J.base = J.raiz.position.y; J.play(w === 2 ? 'ruge' : 'ruge'); sc3.add(J.raiz);
   let n = 0, l = 0; for (let i = 0; i < 2; i++) { const f = est.L[i], a = V((f.fin.x - f.ox) * K, 0, (f.fin.z - f.oz) * K).add(sitio(i)), q = est.L[i + 1].ISLAS[0], b = V((q.cx - est.L[i + 1].ox) * K, 0, (q.cz - est.L[i + 1].oz) * K).add(sitio(i + 1)); for (let k = 1; k < 13; k++) { const u = k / 13, p = a.clone().lerp(b, u); p.y += Math.sin(u * 3.14) * 2.4 + 0.2; M.compose(p, Q.setFromEuler(EU.set(0, k, 0)), V(0.34, 0.12, 0.34)); camino.setMatrixAt(n, M); camino.setColorAt(n++, C.set(0x5a5072)); if (k % 2) { M.compose(p.clone().setY(p.y + 0.1), Q, V(0.12, 0.1, 0.12)); luces.setMatrixAt(l, M); luces.setColorAt(l++, C.set(0xc79bff).multiplyScalar(1.8)); } } }
   camino.count = n; luces.count = l; for (const m of [camino, luces]) { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; m.computeBoundingSphere(); } return est.L;
 }
