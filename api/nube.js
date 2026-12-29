@@ -7,10 +7,12 @@ const APP = 'https://grieta.local', TOPE = 400000;
 const ruta = c => 'p/' + createHash('sha256').update('grieta:' + c).digest('hex') + '.json';
 const limpio = c => { const s = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return /^[A-HJKMNP-Z2-9]{16}$/.test(s) ? s : null; };
 
+// al leer comprimido, la etiqueta llega como W/"..." y así no sirve para guardar: se deja siempre igual
+const marca = e => String(e || '').replace(/^W\//, '');
 async function lee(c) {
   const r = await get(ruta(c), { access: 'private', useCache: false });
   if (!r || r.statusCode === 404 || !r.stream) return null;
-  return { ...JSON.parse(await new Response(r.stream).text()), e: r.blob.etag };
+  return { ...JSON.parse(await new Response(r.stream).text()), e: marca(r.blob.etag) };
 }
 
 export default async function nube(req, res) {
@@ -27,12 +29,12 @@ export default async function nube(req, res) {
     if (q.op !== 'guarda' || typeof q.d !== 'string' || !/^[A-Za-z0-9+/=]{20,}$/.test(q.d) || q.d.length > TOPE) return res.status(400).json({ mal: 'datos' });
     const r = q.r && typeof q.r === 'object' ? q.r : {}, cuerpo = JSON.stringify({ d: q.d, t: Date.now(), r: { n: +r.n || 1, c: String(r.c || '').slice(0, 20), v: +r.v || 0, a: String(r.a || '').slice(0, 20) } });
     try {
-      const b = await put(ruta(c), cuerpo, { access: 'private', contentType: 'application/json', addRandomSuffix: false, ...(q.e ? { allowOverwrite: true, ifMatch: String(q.e) } : { allowOverwrite: false }) });
-      return res.status(200).json({ e: b.etag });
+      const b = await put(ruta(c), cuerpo, { access: 'private', contentType: 'application/json', addRandomSuffix: false, ...(q.e ? { allowOverwrite: true, ifMatch: marca(q.e) } : { allowOverwrite: false }) });
+      return res.status(200).json({ e: marca(b.etag) });
     } catch (x) {
       // otro aparato guardó antes: se devuelve lo que hay para que la persona escoja
       const p = await lee(c).catch(() => null);
-      if (p && p.e !== q.e) return res.status(409).json(p);
+      if (p && p.e !== marca(q.e)) return res.status(409).json(p);
       throw x;
     }
   } catch (x) { console.error('nube', q.op, x && x.name, x && x.message); return res.status(500).json({ mal: 'falla' }); }

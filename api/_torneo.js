@@ -18,7 +18,7 @@ function tabla(t, k, ver) {
   if (t === 'car') { const s = /^s(\d{3,5})$/.exec(k), v = q => ent(q.p, 45000, 36e5); if (s) return (ver ? +s[1] <= sem + 1 : Math.abs(s[1] - sem) <= 1) ? { r: `t/car-s${+s[1]}`, va: v, men: 1 } : null; return CLAVE.test(k) ? { r: `t/car-${k}`, va: v, men: 1 } : null; }
   return null;
 }
-async function lee(r) { const b = await get(r + '.json', { access: 'private', useCache: false }); return !b || b.statusCode === 404 || !b.stream ? { v: null, e: null } : { v: JSON.parse(await new Response(b.stream).text()), e: b.blob.etag }; }
+async function lee(r) { const b = await get(r + '.json', { access: 'private', useCache: false }); return !b || b.statusCode === 404 || !b.stream ? { v: null, e: null } : { v: JSON.parse(await new Response(b.stream).text()), e: String(b.blob.etag || '').replace(/^W\//, '') }; }
 const pon = (r, v, e) => put(r + '.json', JSON.stringify(v), { access: 'private', contentType: 'application/json', addRandomSuffix: false, ...(e ? { allowOverwrite: true, ifMatch: e } : { allowOverwrite: false }) });
 const lim = ({ i, ...o }) => o;
 function vista(L, yo) { const i = L.findIndex(a => a.i === yo); return { l: L.slice(0, 50).map((a, j) => ({ ...lim(a), ...(j === i ? { yo: 1 } : {}) })), pos: i + 1, tot: L.length, mio: i < 0 ? null : lim(L[i]), sig: i > 0 ? lim(L[i - 1]) : i < 0 && L.length ? lim(L[L.length - 1]) : null }; }
