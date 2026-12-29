@@ -1,4 +1,4 @@
-v|26|1.14.1|Morral: desliza la lista con el dedo sin llevarte la pieza. Para agarrarla, deja el dedo quieto un instante o jálala hacia Iria.\nToca una pieza equipada y el morral muestra solo las de ese tipo, de la más fuerte a la más débil. La flecha verde marca las mejores.
+v|27|1.15|Relevo nuevo: cada tipo de arma se despide y entra a su manera. Doce despedidas y doce entradas distintas.\nMorral: desliza la lista con el dedo, y toca una pieza equipada para ver solo las de ese tipo.
 f0b53a2509283dd00441183b08bc82b927faefd7a563070fe7447d4e66dab16e 48780 actores.js
 6c9374ebccc1c1f46838eb95ca7b450d153d094dac098416b4e337eb47d7e426 397183 ahora.jpg
 95f4038b123a2ab2bf4c5c1f095a8e660b843abcc3dde57a2713170e13a24f89 10929 alas.js
@@ -15,7 +15,7 @@ bcd494e5fc11a3fd9fb571de71283588adb9df0523ced94a060973afd2955087 45231 cuerpo.js
 4266340745eda8c606c80f0fe57112d302a5986eef897cf8ab4af3db7783f880 160327 index.html
 12a0a42d777792560fd3423250d49485a4150f249ae7b02f25ff433f3738e471 7409 islas.js
 066f2ad1fad4cc6061cd1ceb9f86056e5bf361a3538577950746b88e7b12cec9 29359 jefes.js
-a16c704172f3cddac75acda282cbd6496bad456ba5701f4cbab808aec21c5118 388927 juego.js
+83efccf3cd840b9c60da213820fdd2308e09036246c23b85ab0496d11ee7ddd8 388998 juego.js
 ce3100b2045ea4b899fcecf9e693497f961a8ad5b606a522cef08964285c1ba8 16307 mapa3.js
 62e9c84a9aec77e58307b850e96fa6e445a564150e42c3803fc728b54afd4370 346557 mini.js
 ff8fba09e0ea5ce08bb8baca0f17a0b73e08764eadc923d2cd15294c2f25bc0d 9593 modelo.js
@@ -26,7 +26,7 @@ cf7f593e2812a76178e6be41fb49675723ecc21088e4b691db5dc0326361f2f0 94156 mundo2.jp
 b97d6edb941d35ed7fa315c3e5e88c4487b87c0c4f2b87cff8ab2d27cd13df36 23204 parajes.js
 ec1acd1fb6e7baca52803423f9fd2f7819f65a0da6e070697698f0e6b6040c74 43827 pisos.js
 733bf0417736623dd430877d1a63852dc9adc596a72c5ee2b3bf29ae77361ea8 213141 pistas.js
-c4cbf9953d6683b8f33b1b838bf8d981feb0bb178a3ad2bb254cf4a37bb70511 57984 puente.js
+809664fca2a286a779f78e9a9449f73b1ac425589a03f568e3dc0b3203d9dbbb 67623 puente.js
 4d9edba089363f104c6e931d4887af0b0c5b7a1397b29cd7f1ce6883655daff1 6761 puntos.js
 fa061f0919f5ffd2d5b33878a0dbbadc1bc3d244d21def96f09d45514a5fe924 16063 roles.js
 0e39c4396c17e037a6b21f3cd6eaaba3e5a02d869672d3a0db628ef82fdcf19a 8050 sonido.js
