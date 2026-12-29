@@ -160,7 +160,7 @@ function matTerreno(tex) {
 }
 export const aguaEn = (x, z) => { const i = Math.floor(x), j = Math.floor(z); return i < X0 || j < Z0 || i >= X1 || j >= Z1 ? 0 : AGUA[ix(i, j)]; };
 const HIERBA = new Map(); export const pastoEn = (x, z) => { const h = HIERBA.get(ix(Math.floor(x), Math.floor(z))); return h && !h.q ? 1 : 0; };
-export function quemaPasto(x, z, fuera) { const h = HIERBA.get(ix(Math.floor(x), Math.floor(z))); if (!h || h.q) return; h.q = 1; const m = new THREE.Matrix4(), s = new THREE.Vector3(1, fuera ? 0.001 : 0.42, 1), c = new THREE.Color(0x16100e); for (const i of h.l) { h.im.getMatrixAt(i, m); m.scale(s); h.im.setMatrixAt(i, m); if (!fuera) h.im.setColorAt(i, c); } h.im.instanceMatrix.needsUpdate = true; if (h.im.instanceColor) h.im.instanceColor.needsUpdate = true; }
+export function quemaPasto(x, z, fuera) { const h = HIERBA.get(ix(Math.floor(x), Math.floor(z))); if (!h || h.q) return; h.q = 1; const m = new THREE.Matrix4(), s = new THREE.Vector3(fuera ? 1 : 0.6, fuera ? 0.001 : 0.3, fuera ? 1 : 0.6), c = new THREE.Color(0x5a4634); for (const i of h.l) { h.im.getMatrixAt(i, m); m.scale(s); h.im.setMatrixAt(i, m); if (!fuera) h.im.setColorAt(i, c); } h.im.instanceMatrix.needsUpdate = true; if (h.im.instanceColor) h.im.instanceColor.needsUpdate = true; }
 /* ---------- agua ---------- */
 const NOISE = 'float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}';
 function agua(scene) {
