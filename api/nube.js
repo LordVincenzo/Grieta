@@ -1,6 +1,7 @@
 // Guardado en la nube de Grieta: una partida por código. Quien tiene el código la puede leer y cambiar.
 import { put, get } from '@vercel/blob';
 import { createHash } from 'node:crypto';
+import { torneo } from './_torneo.js';
 
 const APP = 'https://grieta.local', TOPE = 400000;
 const ruta = c => 'p/' + createHash('sha256').update('grieta:' + c).digest('hex') + '.json';
@@ -17,7 +18,9 @@ export default async function nube(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ mal: 'metodo' });
-  const q = req.body && typeof req.body === 'object' ? req.body : {}, c = limpio(q.c);
+  const q = req.body && typeof req.body === 'object' ? req.body : {};
+  if (['apodo', 'tabla', 'anota', 'sala', 'resp', 'mira', 'cierra'].includes(q.op)) { try { return await torneo(q, res); } catch (x) { console.error('torneo', q.op, x && x.name, x && x.message); return res.status(500).json({ mal: 'falla' }); } }
+  const c = limpio(q.c);
   if (!c) return res.status(400).json({ mal: 'codigo' });
   try {
     if (q.op === 'lee') { const p = await lee(c); return p ? res.status(200).json(p) : res.status(404).json({ mal: 'no' }); }
