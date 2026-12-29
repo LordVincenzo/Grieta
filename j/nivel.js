@@ -11,7 +11,7 @@ export const FORMAN = {
   vacio: [['Fractura', 'Más losas partidas y un anillo roto flotando detrás'], ['Agujero Negro', 'Dos anillos partidos alrededor de una estrella muerta. El dash se traga el aire al salir']],
   lumbra: [['Buzo de Altura', 'Aletas mayores, dientes en los hombros y luces por toda la capa'], ['Boca del Hondo', 'Las fauces abiertas a la espalda y dos tentáculos con farol. El dash sale con un chorro y un banco de peces']],
   bordon: [['Campanero', 'Runas al rojo, campanitas en la cintura y alas de bronce en el casco'], ['Campanero Mayor', 'El sello de bronce y la gran campana a la espalda. El dash deja dos campanas en el camino']],
-  velmora: [['Dos Mitades', 'Segundo cuello de alas, crestas en los hombros y filigrana de oro'], ['Sol y Luna', 'Halo de medio sol y media luna, aura de hilos y la grieta se cierra cosida']] };
+  velmora: [['Heredero del Eclipse', 'Cuernos en el casco, más cuchillas en los hombros y un manto de hojas negras'], ['Rey del Eclipse', 'Corona mayor, manto de ocho cuchillas encendidas, aura de hilos y la grieta se cierra cosida']] };
 export const ropaN = { v: 1 };
 export const sufijo = ropa => FORMAN[ropa] && ropaN.v > 1 ? '_' + Math.min(3, ropaN.v) : '';
 export const auras = T => { const { E, H, V3, S, C, PI, az, PAL, raya, con, parte, vivo } = T; let t = 0; const LU = PAL.luz;
@@ -39,4 +39,9 @@ export const auras = T => { const { E, H, V3, S, C, PI, az, PAL, raya, con, part
     if (n < 3) return;
     // dos hilos que la rodean, uno de cada lado, a ras de cadera
     for (const s of [0, 1]) { const P = s ? PAL.alma : PAL.fuego; let an = null; for (let i = 0; i < 12; i++) { const g = t * 1.9 + s * PI - i * .15, r = 38 + 3 * S(t * 2 + i * .4), p = new V3(A.x + S(g) * r, 20 + 9 * S(g * 2 + t) + (A.alt || 0), A.z + C(g) * r), e = (1 - i / 12) * q; if (an) { raya(an, p, 3.6 * e, P[6], .9); raya(an, p, 1.3 * e, LU[1], 1.3); } an = p; } } } };
-  return dt => { t += dt; const n = Math.min(3, E.rn || 1), f = AU[E.ropa]; if (f && n > 1 && !H.oculta && E.A) f(dt, n); }; };
+  // brillo del arma según su rango: chispas, hilos que la rodean y pulso
+  let ri = 0;
+  const arma9 = dt => { const k = E.rk || 0; if (!E.armas?.length || !E.A) return; for (const m of E.armas) m.mat.uniforms.bri.value = k < 2 ? 1 : 1 + (k - 1) * .1 * (1 + .35 * S(t * (k > 4 ? 7 : 4))); if (k < 2 || H.oculta) return; const m = E.armas[ri = (ri + 1) % E.armas.length], pt = (x, y, z) => new V3(x, y, z).applyMatrix4(m.raiz), y0 = m.D.y0 * .15, y1 = m.D.y1 * .97, id = E.pz.filo || E.pz.id, PE = PAL[{ veneno: 'toxico', grieta: 'alma', acero: 'hielo' }[id] || id] || PAL.hielo;
+    if (Math.random() < dt * [0, 0, 8, 13, 19, 28, 40][k]) con(null, () => parte(pt(az(9, -9), az(y1, y0), az(6, -6)), new V3(az(7, -7), az(30, 12), az(7, -7)), 0, { d: az(.9, .4), s: az(k > 4 ? 5.4 : 4, 2), pal: k > 5 && Math.random() < .4 ? PAL.alma : PE, fr: .8 }));
+    if (k > 3) for (let s = 0; s < (k > 4 ? 2 : 1); s++) { let a = null; const N = 9, h = (t * .8 + s * .5) % 1; for (let i = 0; i < N; i++) { const u = h - i * .035; if (u < 0) break; const g = u * 9 + s * PI, r = 11 + 4 * S(u * PI), b = pt(S(g) * r, y0 + (y1 - y0) * u, C(g) * r), e = (1 - i / N) * S(Math.min(1, u * 1.15) * PI); if (a) { raya(a, b, 3.2 * e, (k > 5 && s ? PAL.alma : PE)[5], .9); raya(a, b, 1.2 * e, LU[1], 1.3); } a = b; } } };
+  return dt => { t += dt; arma9(dt); const n = Math.min(3, E.rn || 1), f = AU[E.ropa]; if (f && n > 1 && !H.oculta && E.A) f(dt, n); }; };
