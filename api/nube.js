@@ -19,7 +19,7 @@ export default async function nube(req, res) {
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ mal: 'metodo' });
   const q = req.body && typeof req.body === 'object' ? req.body : {};
-  if (['apodo', 'tabla', 'anota'].includes(q.op)) { try { return await torneo(q, res); } catch (x) { console.error('torneo', q.op, x && x.name, x && x.message); return res.status(500).json({ mal: 'falla' }); } }
+  if (['apodo', 'tabla', 'anota', 'gente', 'invita'].includes(q.op)) { try { return await torneo(q, res); } catch (x) { console.error('torneo', q.op, x && x.name, x && x.message); return res.status(500).json({ mal: 'falla' }); } }
   const c = limpio(q.c);
   if (!c) return res.status(400).json({ mal: 'codigo' });
   try {

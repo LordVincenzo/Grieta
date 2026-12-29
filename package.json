@@ -4,6 +4,7 @@
   "type": "module",
   "dependencies": {
     "@vercel/blob": "3.0.1",
-    "ws": "8.18.3"
+    "ws": "8.18.3",
+    "@vercel/functions": "3.10.0"
   }
 }

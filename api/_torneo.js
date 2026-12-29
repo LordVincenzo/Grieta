@@ -1,6 +1,7 @@
 // Tablas de puntuación. Solo guarda apodo, puntaje y con qué se jugó.
 import { put, get } from '@vercel/blob';
 import { createHash } from 'node:crypto';
+import { getCache } from '@vercel/functions';
 
 const TOPE = 200, FEAS = /put[ao]|mier|verg|culo|cag[ao]|maric|gonorr|malpar|hijuep|pendej|pene(?!l)|vagin|sex|nazi|hitl|fuck|shit|bitch|nigg|cunt|dick|porn|rape/i;
 const hue = s => createHash('sha256').update('grieta-jug:' + s).digest('hex').slice(0, 16);
@@ -29,6 +30,15 @@ export async function torneo(q, res) {
   if (q.op === 'apodo') { const n = apodo(q.n); return n ? ok({ n }) : mal('apodo'); }
   if (q.op === 'tabla') { const T = tabla(q.t, q.k, 1); if (!T) return mal('tabla'); return ok(vista((await lee(T.r)).v || [], yo)); }
   if (!yo) return mal('jugador');
+  // quién está jugando: se borra solo al minuto de no saber de alguien
+  if (q.op === 'gente') {
+    const C = getCache(), h = Date.now(), n = apodo(q.n), L = ((await C.get('gente-1')) || []).filter(a => a && h - a.t < 65000 && a.i !== yo), sala = CLAVE.test(String(q.s || '')) ? String(q.s) : '', e = /^[a-z]{2,5}(:[0-9]{1,2}){0,2}$/.test(String(q.e || '')) ? String(q.e) : 'camp';
+    if (n && !q.fuera) L.push({ i: yo, n, nv: ent(q.nv, 1, 60) || 1, c: pal(q.c), e, s: sala, ab: sala && q.ab ? 1 : 0, oc: q.oc ? 1 : 0, t: h });
+    if (n) await C.set('gente-1', L.slice(-120), { ttl: 120 });
+    const inv = n ? await C.get('inv-' + yo) : null; if (inv) await C.delete('inv-' + yo);
+    return ok({ yo, inv: inv && h - inv.t < 60000 ? { n: inv.n, s: inv.s } : null, l: L.filter(a => a.i !== yo).map(({ t, ...a }) => (a.ab ? a : { ...a, s: a.s ? 1 : '' })) });
+  }
+  if (q.op === 'invita') { const n = apodo(q.n); if (!n || !CLAVE.test(String(q.s || '')) || !/^[0-9a-f]{16}$/.test(String(q.a || ''))) return mal('datos'); await getCache().set('inv-' + q.a, { n, s: q.s, t: Date.now() }, { ttl: 60 }); return ok({ ok: 1 }); }
   if (q.op === 'anota') {
     const T = tabla(q.t, q.k), n = apodo(q.n); if (!T) return mal('tabla'); if (!n) return mal('apodo'); const p = T.va(q); if (!p) return mal('puntaje');
     const x = q.x && typeof q.x === 'object' ? q.x : {}, a = { i: yo, n, p, t: Date.now(), nv: ent(x.nv, 1, 60) || 1, c: pal(x.c), a: pal(x.a), r: pal(x.r), o: ent(x.o, 0, 999) || 0 };
