@@ -1,4 +1,4 @@
-v|24|1.13.2|Aro del Relevo: tu otra arma muestra cuándo está recargando, cuándo está lista y el momento justo de cambiar.\nEse momento también se ve sobre Iria.
+v|25|1.14|Relevo por golpes: conecta 16 golpes y podrás cambiar de arma para que peguen las dos juntas.\nEl aro de tu otra arma muestra cuánto falta, también en el campamento.
 f0b53a2509283dd00441183b08bc82b927faefd7a563070fe7447d4e66dab16e 48780 actores.js
 6c9374ebccc1c1f46838eb95ca7b450d153d094dac098416b4e337eb47d7e426 397183 ahora.jpg
 95f4038b123a2ab2bf4c5c1f095a8e660b843abcc3dde57a2713170e13a24f89 10929 alas.js
@@ -12,10 +12,10 @@ ae96b5d7f0cfe75ff43ae1627884db5c2cca93a74f3a0340f1c10fa98db98bb5 11132 clases.js
 bcd494e5fc11a3fd9fb571de71283588adb9df0523ced94a060973afd2955087 45231 cuerpo.js
 3a561c2c7619555fc0b2656b8ca369c0712b1011fb433773acbe4527c44a256e 13444 efectos.js
 1ef85ac8135d7cc963154471459a7d82c8aa947f7373ab7ffbd4d146f62393ee 103604 habil.js
-0bdf9dc82f35c2c7684d5dbd73dac99c9c6951700abe91103e5becf537456013 159260 index.html
+fa0f011817433aae5f3728bf844c99db8eb3a55a949eddbd3e831503747fb56d 159383 index.html
 12a0a42d777792560fd3423250d49485a4150f249ae7b02f25ff433f3738e471 7409 islas.js
 066f2ad1fad4cc6061cd1ceb9f86056e5bf361a3538577950746b88e7b12cec9 29359 jefes.js
-f7e55e8a6937efe63e896507ddef83a66d7b082c7b72b057aac5a64b4ba3f5ae 386660 juego.js
+4124aef3c0e74261d3a5f9d48ac8b432f7085b11919b388b65e46e102001703c 387382 juego.js
 ce3100b2045ea4b899fcecf9e693497f961a8ad5b606a522cef08964285c1ba8 16307 mapa3.js
 62e9c84a9aec77e58307b850e96fa6e445a564150e42c3803fc728b54afd4370 346557 mini.js
 ff8fba09e0ea5ce08bb8baca0f17a0b73e08764eadc923d2cd15294c2f25bc0d 9593 modelo.js
