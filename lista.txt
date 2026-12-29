@@ -1,4 +1,4 @@
-v|18|1.11|Relevo: cambia de arma justo después de una habilidad y pegan las dos juntas.\nTu eco: si caes, otra Iria te espera con lo que perdiste. Véncela y recupéralo.\nGrieta del día: un mapa y una regla por día, un solo intento.\nBendición nueva: Testigo.\nRegalo por la salida perdida: 6 núcleos y 600 coronas.
+v|19|1.11.1|En computador, el puntero del mouse se esconde mientras juegas.
 f0b53a2509283dd00441183b08bc82b927faefd7a563070fe7447d4e66dab16e 48780 actores.js
 6c9374ebccc1c1f46838eb95ca7b450d153d094dac098416b4e337eb47d7e426 397183 ahora.jpg
 95f4038b123a2ab2bf4c5c1f095a8e660b843abcc3dde57a2713170e13a24f89 10929 alas.js
@@ -12,10 +12,10 @@ ae96b5d7f0cfe75ff43ae1627884db5c2cca93a74f3a0340f1c10fa98db98bb5 11132 clases.js
 bcd494e5fc11a3fd9fb571de71283588adb9df0523ced94a060973afd2955087 45231 cuerpo.js
 e3a59ae64edc769a236d647cebbb46e04155ab814bcd27c3b1b1a86bcec6fb27 12442 efectos.js
 1ef85ac8135d7cc963154471459a7d82c8aa947f7373ab7ffbd4d146f62393ee 103604 habil.js
-524a07adcbb87b6f8787b7051ce9b8a7f3b4996c0260a69439acc47e98e82c69 154380 index.html
+4ae91a83be83e63bb6a4bcc86cf76f9d1044d0318c194925f78d3918396fe128 154471 index.html
 12a0a42d777792560fd3423250d49485a4150f249ae7b02f25ff433f3738e471 7409 islas.js
 066f2ad1fad4cc6061cd1ceb9f86056e5bf361a3538577950746b88e7b12cec9 29359 jefes.js
-1a5018e34f166691b0c0baa5751c13e5fef92be052200fec6e5fa6fa58bdb891 356478 juego.js
+54e68f060e2d52b4c9a47aae750ed1040d5f623e319d9e6022e5839360213ef9 357118 juego.js
 ddcd652830ddde79252c8b22bad44d36ca780ef17fdc11a2eebf52d091aeb917 16109 mapa3.js
 62e9c84a9aec77e58307b850e96fa6e445a564150e42c3803fc728b54afd4370 346557 mini.js
 ff8fba09e0ea5ce08bb8baca0f17a0b73e08764eadc923d2cd15294c2f25bc0d 9593 modelo.js
