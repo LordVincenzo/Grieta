@@ -23,7 +23,7 @@ void main(){ if (vY < corta) discard; vec3 n = normalize(vN), v = normalize(ojo 
  o = mix(o, tono.rgb * (.12 + 2.4 * dot(o, vec3(.35, .45, .2))), tono.a); o = mix(o, tinte * 3., flash); gl_FragColor = vec4(o, 1.); }`;
 const cache = new Map(), pack = new Map(), JUNTOS = /^(ala|capa|art|sable|dagas|guantes|mandoble|hacha|lanza|arco|ballesta|baston|forma)_.+_([jd])$/;
 const baja = async u => { const r = await fetch(u); if (!r.ok) throw new Error('No se pudo leer ' + u); return r.json(); };
-const lee = async id => { const q = JUNTOS.exec(id); if (!q) return baja(`m/${id}.json`); const k = q[1] + '_' + q[2]; if (!pack.has(k)) { const p = baja(`m/${k}.json`); pack.set(k, p); p.catch(() => pack.delete(k)); } const j = (await pack.get(k))[id]; if (!j) throw new Error('Falta ' + id); return j; };
+const lee = async id => { const q = /_velmora_/.test(id) ? null : JUNTOS.exec(id); if (!q) return baja(`m/${id}.json`); const k = q[1] + '_' + q[2]; if (!pack.has(k)) { const p = baja(`m/${k}.json`); pack.set(k, p); p.catch(() => pack.delete(k)); } const j = (await pack.get(k))[id]; if (!j) throw new Error('Falta ' + id); return j; };
 export async function carga(id) {
   if (cache.has(id)) return cache.get(id);
   const pr = (async () => {

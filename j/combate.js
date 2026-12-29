@@ -176,4 +176,7 @@ Object.assign(PISTAS, PIS); BASE.mazo.pts = PTS.mazo; BASE.guadana.pts = PTS.gua
 for (const id in HB) { const q = HB[id]; q.hab.hb = 'h'; q.esp.hb = 'e'; Object.assign(ARMAS[id], q); }
 
 { const A = actos(K); for (const id in A) Object.assign(FORMAS[id], A[id]); ARMAS.antes = { ...ARMAS.guantes_fuego, hab: { ...clama(K), hb: 'h' } }; }
+export const VELM = { espada: ['fuego', 'grieta'], sable: ['grieta', 'fuego'], dagas: ['rayo', 'grieta'], guantes: ['grieta', 'fuego'], mandoble: ['fuego', 'grieta'], hacha: ['veneno', 'grieta'], lanza: ['grieta', 'rayo'], mazo: ['grieta', 'fuego'], guadana: ['hielo', 'grieta'], arco: ['veneno', 'grieta'], ballesta: ['grieta', 'fuego'], baston: ['hielo', 'grieta'] };
+export const deFilo = (t, f) => t === 'espada' ? f : t + '_' + f;
+for (const t in VELM) { const [a, b] = VELM[t].map(f => ARMAS[deFilo(t, f)]); ARMAS[t + '_velmora'] = { ...a, esp: { ...b.esp } }; const A = PISTAS[deFilo(t, VELM[t][0])], B = PISTAS[deFilo(t, VELM[t][1])]; PISTAS[t + '_velmora'] = { ...A, ...(B?.S ? { S: B.S } : { S: undefined }) }; }
 for (const L of [ARMAS, FORMAS]) for (const id in L) L[id].pistas = L[id].molde ? { ...PISTAS[L[id].molde], ...PISTAS[id] } : PISTAS[id];
