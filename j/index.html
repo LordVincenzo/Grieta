@@ -38,7 +38,7 @@ kbd{font:800 13px/1 'Alegreya Sans',sans-serif;background:#f6ead2;color:#231c2e;
 <button class="pend" id="p_a1"><img alt=""><span><u></u><u></u><u></u></span><em></em></button>
 <button class="pend" id="p_a2"><img alt=""><span><u></u><u></u><u></u></span><em></em></button>
 <kbd id="kX">X</kbd></div>
-<div class="hud" id="obj"><small id="nvl">Grieta 1</small><div class="tit" id="olaT"></div><div id="pips"></div><div id="ob9" hidden><i></i></div><div id="capB" hidden><div id="capV"></div></div></div>
+<div class="hud" id="obj"><small id="nvl">Grieta 1</small><div class="tit" id="olaT"></div><div id="pips"></div><div id="ob9" hidden><i></i></div><div id="capB" hidden><div id="capV"></div></div><div id="capF" hidden></div></div>
 <div class="hud" id="der"><div class="piedra"><i class="cr"></i><span id="es">0</span></div><div class="piedra" title="Coronas"><i class="co"></i><span id="coN">0</span></div><button class="piedra" id="sI" aria-label="Morral"><i class="mo"></i><kbd>I</kbd><span>Morral</span></button><button class="piedra" id="sK" aria-label="Habilidades"><i class="mo"></i><kbd>K</kbd></button><button class="piedra" id="bP" aria-label="Pausa"><i></i></button></div>
 <button class="hud" id="sM" aria-label="Mapa"><canvas id="mapa" width="260" height="190"></canvas><span class="mt"><span id="mtN"></span><small>Toca para cerrar</small></span><kbd>M</kbd></button>
 <div class="hud" id="placa"><b id="plN">1</b><div><small id="plC"></small><strong><i></i><span id="plP">0</span></strong><em id="plS"></em><p><u id="plX"></u></p><small id="plQ"></small></div></div>
@@ -469,5 +469,10 @@ body:not(.tac) #armas .pend:not(.on){bottom:1px;left:-22px}
 .pieza.set9{background-image:linear-gradient(115deg,#ff9a3c66 0 24%,#0000 25% 75%,#7a5cff77 76%)}
 @media(max-width:560px){.oferton.set9::before{grid-column:1/-1;text-align:left;margin:0}}
 @media(max-width:800px) and (max-height:460px){#eqTi{font-size:12.5px;line-height:1.15}#eqTi+*{margin-top:2px}}
+#capF{display:flex;gap:7px;justify-content:center;align-items:center;margin-top:5px;font-weight:800;font-size:15px;color:#ffe9c8;text-shadow:0 2px 0 #1b1326,0 0 8px #1b1326;white-space:nowrap}#capF[hidden]{display:none}
+#capF i{width:13px;height:13px;rotate:45deg;background:#2a2038;box-shadow:0 0 0 2px #120c1c,0 0 0 4px #7d5a34}#capF i.v{background:var(--f)}#capF i.y{background:#fff;box-shadow:0 0 0 2px #120c1c,0 0 0 4px var(--f),0 0 12px var(--f)}#capF span{margin-left:8px}
+#capB.cor{animation:cor9 .5s steps(5)}@keyframes cor9{0%,60%{filter:brightness(3)}30%{translate:4px 0}}
+.tac #capF{font-size:12.5px;margin-top:4px;gap:6px}.tac #capF i{width:10px;height:10px}
+body:not(.tac):has(#capB:not([hidden])) #aviso{top:150px!important}.tac:has(#capF:not([hidden])) #aviso{top:100px!important}
 </style>
 </body></html>
