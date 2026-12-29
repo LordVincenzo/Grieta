@@ -4,6 +4,19 @@
   "buildCommand": "",
   "outputDirectory": "j",
   "headers": [
-    { "source": "/letras/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] }
-  ]
+    {
+      "source": "/letras/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/viva.js": {
+      "maxDuration": 300
+    }
+  }
 }

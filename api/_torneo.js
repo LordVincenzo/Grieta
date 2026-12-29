@@ -1,4 +1,4 @@
-// Tablas de puntuación y salas de carrera. Solo guarda apodo, puntaje y con qué se jugó.
+// Tablas de puntuación. Solo guarda apodo, puntaje y con qué se jugó.
 import { put, get } from '@vercel/blob';
 import { createHash } from 'node:crypto';
 
@@ -35,11 +35,5 @@ export async function torneo(q, res) {
     const s = await cambia(T.r, v => { const L = v || [], y = L.find(b => b.i === yo), mejor = !y || (T.men ? p < y.p : p > y.p); if (!mejor && y.n === n) return { L, antes: L.indexOf(y) + 1 }; const antes = y ? L.indexOf(y) + 1 : 0, N = [...L.filter(b => b.i !== yo), mejor ? a : { ...y, n }].sort((b, c) => (T.men ? b.p - c.p : c.p - b.p) || b.t - c.t).slice(0, TOPE); return { v: N, L: N, antes, mejor: 1 }; });
     return ok({ ...vista(s.L, yo), antes: s.antes, mejor: s.mejor || 0 });
   }
-  // sala de carrera: el primero deja su invitación, el segundo la toma y responde
-  const r = 's/' + String(q.k || ''); if (!CLAVE.test(String(q.k || ''))) return mal('codigo'); const sd = s => typeof s === 'string' && s.length > 20 && s.length < 12000;
-  if (q.op === 'sala') { if (!sd(q.of)) return mal('datos'); const s = await cambia(r, v => v && !q.nuevo && v.a !== yo && !v.b && Date.now() - v.t < 6e5 && !v.x ? { v: { ...v, b: yo, tb: Date.now() }, of: v.of, id: v.id } : { v: { a: yo, of: q.of, t: Date.now(), id: Math.random().toString(36).slice(2, 10) }, id: 1 }); return ok(s.of ? { rol: 'b', of: s.of, id: s.id } : { rol: 'a', id: s.v.id }); }
-  if (q.op === 'resp') { if (!sd(q.an)) return mal('datos'); const s = await cambia(r, v => v && v.b === yo ? { v: { ...v, an: q.an } } : { no: 1 }); return s.no ? mal('sala') : ok({ ok: 1 }); }
-  if (q.op === 'mira') { const { v } = await lee(r); return !v || v.a !== yo ? ok({ no: 1 }) : ok({ b: v.b ? 1 : 0, an: v.an || null, id: v.id }); }
-  if (q.op === 'cierra') { await cambia(r, v => v && v.a === yo && !v.x ? { v: { ...v, x: 1 } } : { no: 1 }); return ok({ ok: 1 }); }
   return mal('op');
 }
