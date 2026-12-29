@@ -11,7 +11,7 @@ export const FORMAN = {
   vacio: [['Fractura', 'Más losas partidas y un anillo roto flotando detrás'], ['Agujero Negro', 'Dos anillos partidos alrededor de una estrella muerta. El dash se traga el aire al salir']],
   lumbra: [['Buzo de Altura', 'Aletas mayores, dientes en los hombros y luces por toda la capa'], ['Boca del Hondo', 'Las fauces abiertas a la espalda y dos tentáculos con farol. El dash sale con un chorro y un banco de peces']],
   bordon: [['Campanero', 'Runas al rojo, campanitas en la cintura y alas de bronce en el casco'], ['Campanero Mayor', 'El sello de bronce y la gran campana a la espalda. El dash deja dos campanas en el camino']],
-  velmora: [['Heredero del Eclipse', 'Cuernos en el casco, más cuchillas en los hombros y un manto de hojas negras'], ['Rey del Eclipse', 'Corona mayor, manto de ocho cuchillas encendidas, aura de hilos y la grieta se cierra cosida']] };
+  velmora: [['Rey del Eclipse', 'Todo el bronce se vuelve oro: corona con cuernos, hombreras mayores, cuello de fiera y una capa que arde'], ['Dios del Eclipse', 'Un sol negro a la espalda, corona y hombreras colosales, la obsidiana agrietada de luz y el eclipse ardiendo a sus pies']] };
 export const ropaN = { v: 1 };
 export const sufijo = ropa => FORMAN[ropa] && ropaN.v > 1 ? '_' + Math.min(3, ropaN.v) : '';
 export const auras = T => { const { E, H, V3, S, C, PI, az, PAL, raya, con, parte, vivo } = T; let t = 0; const LU = PAL.luz;
@@ -37,6 +37,9 @@ export const auras = T => { const { E, H, V3, S, C, PI, az, PAL, raya, con, part
     // polvo de luz de los dos lados
     if (Math.random() < dt * (n > 2 ? 13 : 4)) { const g = az(6.28), r = az(34, 16); con(null, () => parte(new V3(A.x + S(g) * r, az(60, 4), A.z + C(g) * r), new V3(az(8, -8), az(34, 14), az(8, -8)), 0, { d: az(1.3, .7), s: az(4.2, 2), pal: az() < .5 ? PAL.fuego : PAL.alma, fr: .8 })); }
     if (n < 3) return;
+    // el eclipse a sus pies: anillo de luz con rayos que giran, y brasas negras que suben
+    { const y = 3 + (A.alt || 0), R = 50, br = .8 + .2 * S(t * 2.2); let a = null; for (let i = 0; i <= 28; i++) { const g = i * .2244 + t * .25, P = S(g) < 0 ? PAL.fuego : PAL.alma, b = new V3(A.x + S(g) * R, y, A.z + C(g) * R); if (a) { raya(a, b, 5 * q * br, P[5], .85); raya(a, b, 1.8 * q, LU[1], 1.3); } a = b; if (i % 2 === 0) { const L = (i % 4 ? 13 : 24) * (1 + .15 * S(t * 3 + i)), c = new V3(A.x + S(g) * (R + 4), y, A.z + C(g) * (R + 4)), d = new V3(A.x + S(g) * (R + 4 + L), y, A.z + C(g) * (R + 4 + L)); raya(c, d, 4 * q, P[6], .9); raya(c, c.clone().lerp(d, .7), 1.5 * q, LU[1], 1.2); } }
+      if (Math.random() < dt * 22) { const g = az(6.28), s9 = S(g) < 0; con(null, () => parte(new V3(A.x + S(g) * R, y + 2, A.z + C(g) * R), new V3(-S(g) * 10, az(70, 34), -C(g) * 10), 0, { d: az(1.3, .7), s: az(6.5, 3), pal: s9 ? PAL.fuego : PAL.alma, fr: .7, g: -16 })); } }
     // dos hilos que la rodean, uno de cada lado, a ras de cadera
     for (const s of [0, 1]) { const P = s ? PAL.alma : PAL.fuego; let an = null; for (let i = 0; i < 12; i++) { const g = t * 1.9 + s * PI - i * .15, r = 38 + 3 * S(t * 2 + i * .4), p = new V3(A.x + S(g) * r, 20 + 9 * S(g * 2 + t) + (A.alt || 0), A.z + C(g) * r), e = (1 - i / 12) * q; if (an) { raya(an, p, 3.6 * e, P[6], .9); raya(an, p, 1.3 * e, LU[1], 1.3); } an = p; } } } };
   // brillo del arma según su rango: chispas, hilos que la rodean y pulso
