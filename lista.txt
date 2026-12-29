@@ -1,4 +1,4 @@
-v|22|1.13|La nube: guarda tu partida y sigue donde ibas en el celular o en el computador.\nEn el menú entra a Nube, crea tu código y escríbelo en el otro aparato.\nPara usarla en el celular instala la app nueva una vez.
+v|23|1.13.1|Los botones ya no parpadean al pasarles el mouse por encima.
 f0b53a2509283dd00441183b08bc82b927faefd7a563070fe7447d4e66dab16e 48780 actores.js
 6c9374ebccc1c1f46838eb95ca7b450d153d094dac098416b4e337eb47d7e426 397183 ahora.jpg
 95f4038b123a2ab2bf4c5c1f095a8e660b843abcc3dde57a2713170e13a24f89 10929 alas.js
@@ -12,7 +12,7 @@ ae96b5d7f0cfe75ff43ae1627884db5c2cca93a74f3a0340f1c10fa98db98bb5 11132 clases.js
 bcd494e5fc11a3fd9fb571de71283588adb9df0523ced94a060973afd2955087 45231 cuerpo.js
 3a561c2c7619555fc0b2656b8ca369c0712b1011fb433773acbe4527c44a256e 13444 efectos.js
 1ef85ac8135d7cc963154471459a7d82c8aa947f7373ab7ffbd4d146f62393ee 103604 habil.js
-8d215e39be16463670d79341402ca6219de285892aeee00df28d47b4ee9a5fe0 156591 index.html
+b88dcbe735923ba95809350cf2a30c06d795074369cbaa6ae7a1813d25a64c20 157322 index.html
 12a0a42d777792560fd3423250d49485a4150f249ae7b02f25ff433f3738e471 7409 islas.js
 066f2ad1fad4cc6061cd1ceb9f86056e5bf361a3538577950746b88e7b12cec9 29359 jefes.js
 6b104578dfa6e5ceb0a2f1f681217c587ffe5451b329d478ba751fcbd11e26a2 384989 juego.js
