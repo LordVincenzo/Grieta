@@ -185,6 +185,7 @@ export const deFilo = (t, f) => t === 'espada' ? f : t + '_' + f;
 const CQ9 = clipsQ(K);
 for (const t in VELM) { const [a, b] = VELM[t].map(f => ARMAS[deFilo(t, f)]); ARMAS[t + '_velmora'] = { ...a, hab: { ...CQ9[t], hb: 'h' }, esp: { ...b.esp } }; const A = PISTAS[deFilo(t, VELM[t][0])], B = PISTAS[deFilo(t, VELM[t][1])]; PISTAS[t + '_velmora'] = { ...A, ...(B?.S ? { S: B.S } : { S: undefined }), H: PQ9[t] }; }
 for (const s in SET2) for (const t in SET2[s]) { const [a, b] = SET2[s][t].map(f => ARMAS[deFilo(t, f)]), g = ARMAS[deFilo(t, GES2[s])]; ARMAS[t + '_' + s] = { ...a, hab: { ...(g.hab || a.hab), hb: 'h' }, esp: { ...b.esp } }; const A = PISTAS[deFilo(t, SET2[s][t][0])], B = PISTAS[deFilo(t, SET2[s][t][1])], G = PISTAS[deFilo(t, GES2[s])]; PISTAS[t + '_' + s] = { ...A, ...(B?.S ? { S: B.S } : { S: undefined }), H: G?.H }; }
+for (const k of ['acero', 'velmora', 'lumbra', 'bordon']) if (ARMAS['hacha_' + k]) ARMAS['hacha_' + k] = { ...ARMAS['hacha_' + k], sim: 0 };
 for (const L of [ARMAS, FORMAS]) for (const id in L) L[id].pistas = L[id].molde ? { ...PISTAS[L[id].molde], ...PISTAS[id] } : PISTAS[id];
 // ninguna habilidad clava los pies: se lanzan caminando
 for (const L of [ARMAS, FORMAS]) for (const id in L) for (const [k, m] of [['hab', .82], ['esp', .7], ['def', .6]]) { const A = L[id][k]; if (A && (A.mov ?? .72) < m) A.mov = m; }
