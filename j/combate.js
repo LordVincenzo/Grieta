@@ -1,3 +1,5 @@
+import { clipsQ } from './velq.js';
+import { PQ9 } from './velq_p.js';
 // Armas, agarres y golpes. h = mano derecha, i = izquierda, b/j = hacia dónde apunta lo que lleva cada mano (espacio del pecho; con bm, del frente).
 import * as BASI from './tipos/basicas.js';
 import { actos, clama } from './tipos/formas.js';
@@ -178,5 +180,6 @@ for (const id in HB) { const q = HB[id]; q.hab.hb = 'h'; q.esp.hb = 'e'; Object.
 { const A = actos(K); for (const id in A) Object.assign(FORMAS[id], A[id]); ARMAS.antes = { ...ARMAS.guantes_fuego, hab: { ...clama(K), hb: 'h' } }; }
 export const VELM = { espada: ['fuego', 'grieta'], sable: ['grieta', 'fuego'], dagas: ['rayo', 'grieta'], guantes: ['grieta', 'fuego'], mandoble: ['fuego', 'grieta'], hacha: ['veneno', 'grieta'], lanza: ['grieta', 'rayo'], mazo: ['grieta', 'fuego'], guadana: ['hielo', 'grieta'], arco: ['veneno', 'grieta'], ballesta: ['grieta', 'fuego'], baston: ['hielo', 'grieta'] };
 export const deFilo = (t, f) => t === 'espada' ? f : t + '_' + f;
-for (const t in VELM) { const [a, b] = VELM[t].map(f => ARMAS[deFilo(t, f)]); ARMAS[t + '_velmora'] = { ...a, esp: { ...b.esp } }; const A = PISTAS[deFilo(t, VELM[t][0])], B = PISTAS[deFilo(t, VELM[t][1])]; PISTAS[t + '_velmora'] = { ...A, ...(B?.S ? { S: B.S } : { S: undefined }) }; }
+const CQ9 = clipsQ(K);
+for (const t in VELM) { const [a, b] = VELM[t].map(f => ARMAS[deFilo(t, f)]); ARMAS[t + '_velmora'] = { ...a, hab: { ...CQ9[t], hb: 'h' }, esp: { ...b.esp } }; const A = PISTAS[deFilo(t, VELM[t][0])], B = PISTAS[deFilo(t, VELM[t][1])]; PISTAS[t + '_velmora'] = { ...A, ...(B?.S ? { S: B.S } : { S: undefined }), H: PQ9[t] }; }
 for (const L of [ARMAS, FORMAS]) for (const id in L) L[id].pistas = L[id].molde ? { ...PISTAS[L[id].molde], ...PISTAS[id] } : PISTAS[id];

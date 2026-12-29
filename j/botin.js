@@ -1,3 +1,4 @@
+import { dashTxt } from './dash.js';
 // Catálogo: las 72 armas, las armaduras y los artefactos, con rareza, poder y runas.
 import { PZ, TXT, ropas, artes, foto } from './puente.js';
 export const RAR = [{ n: 'Común', c: '#c9c2d6', h: 0xc9c2d6 }, { n: 'Rara', c: '#62d58a', h: 0x4fd07c }, { n: 'Épica', c: '#c38bff', h: 0xb070ff }, { n: 'Legendaria', c: '#ffb43d', h: 0xffa62e }];
@@ -9,7 +10,7 @@ export const LEJOS = ['arco', 'ballesta', 'baston'];
 export const BASES = {};
 for (const p of PZ) if (p.g === 'Armas') BASES[p.id] = { t: 'arma', tp: p.tp, n: p.n, set: p.set, cose: p.cose, tipo: NT[p.tp] + ' de ' + (p.set ? 'Velmora' : NF[p.filo]), el: p.filo === 'acero' ? '' : p.filo, col: p.col, css: css(p.col), txt: p.d, h: TXT[p.id].h, e: TXT[p.id].e };
 const AR = { cuero: [6, .02, .06], malla: [18, .07, 0], placas: [34, .12, -.05], acero: [58, .18, -.05], forja: [46, .14, -.02], loba: [30, .08, .06], cuervo: [18, .05, .13], setas: [34, .09, .03], vacio: [28, .08, .05], velmora: [36, .1, .08] };
-for (const k in ropas) { const r = ropas[k], [vida, def, vel] = AR[k]; BASES['iria_' + k] = { t: 'armadura', set: r.set, ropa: k, n: r.n, vida, def, vel, pod: r.p, css: r.color ? css(r.color) : '#c9c2d6', txt: r.d.replace(/^Armadura de salida\. /, '') }; }
+for (const k in ropas) { const r = ropas[k], [vida, def, vel] = AR[k]; BASES['iria_' + k] = { t: 'armadura', set: r.set, ropa: k, n: r.n, vida, def, vel, dash: dashTxt[k], pod: r.p, css: r.color ? css(r.color) : '#c9c2d6', txt: r.d.replace(/^Armadura de salida\. /, '') }; }
 for (const k in artes) { const a = artes[k]; BASES['art_' + k] = { t: 'artefacto', art: k, n: a.n, el: a.el, css: css(a.col), cd: a.cd, txt: a.d }; }
 export const ICONO = Object.fromEntries(Object.keys(BASES).map(b => [b, foto(b)]));
 export const TIPO = { arma: 'Armas', armadura: 'Armaduras', artefacto: 'Artefactos' };
