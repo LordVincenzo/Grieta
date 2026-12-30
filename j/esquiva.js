@@ -25,3 +25,5 @@ export const ESQR = {
   // planea con las alas: brazos abiertos y pies atrás
   velmora: mov(.58, .48, [[0, 0], [.08, .1], [.36, .88], [.58, 1]], { inc: [[0, 6], [.1, 30], [.32, 36], [.46, 12], [.58, 4]], alto: [[0, 0], [.14, 27], [.32, 21], [.5, 0], [.58, 0]], aire: [[0, 0], [.06, 1], [.44, 1], [.5, 0], [.58, 0]], aga: [[0, 6], [.08, 0], [.46, 0], [.52, 10], [.58, 4]], lad: [[0, 0], [.16, -9], [.34, 7], [.5, 0]], tor: [[0, 0], [.16, -8], [.34, 6], [.5, 0]], lr: [[0, [-5, 8, -8, 40]], [.16, [-5, 14, -22, 76]], [.44, [-6, 4, -5, 24]]], ll: [[0, [5, 8, -4, 30]], [.16, [5, 10, -17, 70]], [.44, [6, 5, 4, 6]]] }, { i: [[0, [0, 0, 0]], [.12, [14, 21, -7]], [.36, [14, 16, -7]], [.54, [0, 0, 0]]], h: [[0, [0, 0, 0]], [.12, [-11, 14, -5]], [.36, [-11, 11, -5]], [.54, [0, 0, 0]]] }) };
 // la Forja conserva la vuelta: es una bola de lava
+// los de los jefes de siempre comparten la manera de moverse con quien más se les parece
+Object.assign(ESQR, { raigon: ESQR.bordon, ymbar: ESQR.placas, cenizal: ESQR.cuervo, vorago: ESQR.vacio });
