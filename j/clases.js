@@ -31,6 +31,6 @@ export const glifo = k => `<svg viewBox="0 0 9 9" shape-rendering="crispEdges"><
 export const FORMAS = {
   paladina: { n: 'Paladina', col: 0xffc04a, css: '#ffd86b', txt: 'Vuela con lanza y escudo de luz. Barre y cae en picada.' }, verduga: { n: 'Verduga', col: 0xff3a3a, css: '#ff5a62', txt: 'Una bestia que galopa, da zarpazos y pega más fuerte con cada golpe.' },
   cazadora: { n: 'Cazadora', col: 0xa8f050, css: '#a8f050', txt: 'Corre como un ciervo y dispara sin dejar de moverse.' }, arcanista: { n: 'Arcanista', col: 0x9a5cff, css: '#c78bff', txt: 'Flota y lanza fuego y hielo a la vez.' } };
-export const NIVELES = [[1, 2, 3, 5, 7], [3, 4, 6, 8, 10], [5, 7, 9, 11, 14]], ROM = ['I', 'II', 'III', 'IV', 'V'];
+export const NIVELES = [[1, 2, 3, 5, 7], [3, 4, 6, 8, 10], [5, 7, 9, 11, 14], [8, 9, 10, 11, 14]], ROM = ['I', 'II', 'III', 'IV', 'V'];
 export const recomendado = n => 140 + 130 * (n - 1), falta = n => Math.round(640 * 1.21 ** (n - 1) / 10) * 10;
 export const REGLAS = ['Enemigos base', 'Más enemigos y ecos marcados', 'Turnos de ataque más agresivos', 'Jefes furiosos desde el inicio', 'Todo lo anterior y marcados por todos lados'];

@@ -6,7 +6,7 @@ const lee = (() => { try { return JSON.parse(localStorage.getItem('grieta-sonido
 export const son = { ac: null, v: {}, an: lee.an || {}, ix: null, b: {}, pi: {}, c: {}, n: 0, est: 'nada', log: null };
 for (const c in CAN) { const q = lee.v && lee.v[c]; son.v[c] = q >= 0 && q <= 100 ? q : lee.mu === 0 && c === 'mu' || lee.fx === 0 && c !== 'mu' && c !== 'ge' ? 0 : CAN[c][0]; }
 const nivel = c => (son.v[c] / CAN[c][0]) ** 1.7 * ({ ge: 0.9, mu: 0.75, am: 0.26 }[c] || 1);
-const PISTA = { base: ['campamento', null, 48], 0: ['pradera', 'pradera_c', 38.4], 1: ['cumbre', 'cumbre_c', 64 * 60 / 88], 2: ['forja', 'forja_c', 64 * 60 / 92], jefe: ['jefe', null, 96 * 60 / 140] };
+const PISTA = { base: ['campamento', null, 48], 0: ['pradera', 'pradera_c', 38.4], 1: ['cumbre', 'cumbre_c', 64 * 60 / 88], 2: ['forja', 'forja_c', 64 * 60 / 92], 3: ['reverso', 'reverso_c', 64 * 60 / 78], jefe: ['jefe', null, 96 * 60 / 140] };
 const DUR = {}; for (const k in PISTA) { const [a, b, d] = PISTA[k]; DUR[a] = d; if (b) DUR[b] = d; } for (let i = 0; i < 4; i++) DUR['amb_' + i] = 18;
 const guarda = () => { try { localStorage.setItem('grieta-sonido', JSON.stringify({ v: son.v, an: son.an })); } catch (e) { } };
 const baja = (n, k = 3) => fetch('s/' + n + '.ogg').then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => new Promise((s, n) => { const p = son.ac.decodeAudioData(b, s, n); p && p.catch && p.catch(n); })).catch(e => k > 0 ? new Promise(s => setTimeout(s, 1500)).then(() => baja(n, k - 1)) : null);
@@ -21,7 +21,7 @@ export function audio() {
 }
 const ult = {}, toma = {};
 // k: cuál, v: fuerza, x: de qué lado suena (-1 a 1), r: grave o agudo
-export function suena(k, v = 1, x = 0, r = 1, en = 0) {
+export function suena(k, v = 1, x = 0, r = 1, en = 0) { if (k.endsWith('_vorago')) { const q = k[0]; suena(q + '_velmora', v * 0.8, x, r * 0.62, en); k = q + '_bordon'; r *= 0.74; }
   const a = son.ac, q = son.ix && son.ix[k]; if (son.log) son.log.push(k); if (!a || !q || !son.b[q.a] || a.state !== 'running') return; const ca = CDE[k] || 'go', sal = ca === 'am' ? son.gp : son.c[ca]; if (!son.v[ca] || !son.v.ge) return; const t = a.currentTime;
   if (t - (ult[k] || -1) < (q.a === 'g' ? 0.045 : 0.12) || son.n > 26 && v < 1.1) return; ult[k] = t;
   let i = Math.floor(Math.random() * q.t.length); if (i === toma[k] && q.t.length > 1) i = (i + 1) % q.t.length; toma[k] = i; const [o, d] = q.t[i], s = a.createBufferSource(), g = a.createGain(); s.buffer = son.b[q.a]; s.playbackRate.value = r * (q.a === 'g' ? 0.95 + Math.random() * 0.1 : 1); g.gain.value = q.g * v * (0.9 + Math.random() * 0.1); s.connect(g);
