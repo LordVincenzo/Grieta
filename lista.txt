@@ -1,4 +1,4 @@
-v|67|1.50|Botín de cuatro jefes\nRaigón, Ymbar, Cenizal y Vórago ahora sueltan tres armas propias y una armadura de tres niveles cada uno.\nSus especiales traen al jefe: la mano del bosque, la embestida del mamut, el aliento del dragón y la caída de la luna.\nCuatro dashes nuevos, uno por armadura.
+v|68|1.51|Tu armadura ahora sí protege: los enemigos ya no pegan más fuerte por tenerla mejor, y ningún golpe te quita media vida.\nLa furia se llena más despacio y dura menos, para que transformarse vuelva a ser un momento especial. Al hacerlo recuperas más vida.\nCambiar de arma: el toque queda guardado aunque estés en mitad de una habilidad o transformado.
 65ace98f9b244365129d1c3a287310f00736687b9de8f3958470d6cf49dbff1e 52844 actores.js
 6c9374ebccc1c1f46838eb95ca7b450d153d094dac098416b4e337eb47d7e426 397183 ahora.jpg
 95f4038b123a2ab2bf4c5c1f095a8e660b843abcc3dde57a2713170e13a24f89 10929 alas.js
@@ -17,11 +17,11 @@ a036e17458f209594ba8c7389910ec367685b74c8e70a58ff3a3924898a8a94b 108730 habil.js
 2ed90f0b22011098cb962c2902f25409318cf6ce15861e0a5ec7b4248696b68d 223718 index.html
 9278539eff9ad8b68fc1efad10278c80c19d937f26613d43af3bc616f780de33 8236 islas.js
 ebba5df2c3ad076cc0b6758402bb42b6cba7e769df79992a522962bb8b07da08 68655 jefes.js
-ffb840b80abb7d754961205d1690fe7766b8b07b239eb0017bdcf86d80655662 621521 juego.js
+c19c23d4ac92aed66b25bbe3d14b75f0e067e90d3f146a7f704900cc46642896 622112 juego.js
 9fd261711eab584d5b793dadcbfd87184ec0075dd85176339b4cebd8be73087c 16422 mapa3.js
 478743d7d73e111bce5bcc9c734f3372b5d3b835c9adfeffa054bdf14b28313f 58228 mini.js
 0fd6abb5410f8d650273f49679542b3fa85cfe02bf0112356180115ee9b894e1 28693 modelo.js
-a6787f986f9cb64c79b33c6bdfc09f1600be638792e2af5fd9dd5e5a0ba9ef9b 224026 muestra.html
+5e37c00e9ded8443c64046eed3ea0fa6dfbc498bd3bdd6a95b64c81960a68398 224026 muestra.html
 b409dcb147d22b7c2184e94c9573e39697cd3696d2beb8965bc3ba4db3cfacd2 70769 mundo.js
 5f3485e5da0f6306b8b912aafad2e277f825a382af194e081af062f1636ad4e6 92196 mundo0.jpg
 454df2d2be5bd6e691ee69cc51ba46f016e52c33e20e06e014e822ed73334dbf 85388 mundo1.jpg
@@ -42,7 +42,7 @@ f9bb9493bbdf0f60100ca447e6e45f910ded053caa6b038288ab128e45e96699 11141 susano.js
 d33b0bee1123febe036c58683802d42c6126d259b9247560a3846633eb24a634 53034 velhab.js
 db1b4a7e3bf3bac9f2f4836569259b4434795af9855b2c241c6ff4ecf20b7727 11865 velq.js
 7772ca49032d5f849cf4960b7d932d74385defc40aa7f0fccafb7a0a6b416cfd 19210 velq_p.js
-4ddff1948bd97931e93fb3a093dd7a037916cb70d99f626d43e55652b5c3b834 22848 visor.js
+62c12d0eaee6737c6b11e33263671f7558c845bbb87f16cf2d1a2de4e4370623 22848 visor.js
 f0633281f8ae108e6cf1d9a52bbbd276793ca7df155758a9acce999a35baf461 10236 i/arcanista.webp
 9ebd56d83168cbfecd78ec568ef5b6257ef8f5ae860dda9d8a44779a04680e04 3528 i/arco_acero.webp
 da424df44576469744f17dba5edf68b75db36b66ce432a7b878cfa6778bd133c 4458 i/arco_bordon.webp
