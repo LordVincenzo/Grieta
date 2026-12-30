@@ -20,7 +20,7 @@ import { MINI } from './mini.js';
 Modelo.sombra = true;
 export const U = 43, grupo = new THREE.Group(); grupo.scale.setScalar(1 / U); const sc = grupo, piso = { position: new THREE.Vector3() }, negro = new Map();
 const V3 = THREE.Vector3, hx = c => { const f = v => Math.pow(v / 255, 2.2); return new V3(f(c >> 16 & 255), f(c >> 8 & 255), f(c & 255)); }, az = (a = 1, b = 0) => b + Math.random() * (a - b), quieto = { matches: false };
-export const foto = id => MINI[id] || `i/${id}.webp${!/vercel\.app|localhost/.test(globalThis.location?.host) ? '' : '?v=8df418'}`;
+export const foto = id => MINI[id] || `i/${id}.webp${!/vercel\.app|localhost/.test(globalThis.location?.host) ? '' : '?v=e6d39b'}`;
 // lo que el juego conecta: daño, mundo, sonido
 export const J = { dano: () => {}, mover: () => {}, golpe: () => {}, tiro: () => {}, choca: () => false, reaccion: () => {}, suena: () => {}, tiembla: () => {}, critica: () => {} };
 const MOV = ['Quieta', 'Correr', 'Combo', 'Pegar corriendo', 'Esquivar', 'Manejar'], ESP = ['Sola', ...MOV], arma = (id, n, d, bg, rc, col, c2) => ({ id, n, g: 'Armas', d, bg, rc, col, c2, a: ESP });
@@ -111,7 +111,7 @@ function efectos(dt) { for (let i = part.length - 1; i >= 0; i--) { const q = pa
 
   for (let i = proy.length - 1; i >= 0; i--) { const q = proy[i]; q.t += dt; q.p.addScaledVector(q.d, q.T.v * dt); q.dib.b.copy(q.p); q.dib.a.copy(q.p).addScaledVector(q.d, -Math.min(q.T.l * q.g, q.t * q.T.v)); if (Math.random() < dt * 90) parte(q.p.clone().addScaledVector(q.d, -8), new V3(az(14, -14), az(14, -14), az(14, -14)), az() < .5 ? q.col : q.c2, { d: az(.4, .2), s: az(3, 1.2) * (q.T.g > 4 ? 1.5 : .7), i: 2 }); const m = E.mun.find(k => HX.vive(k) && Math.hypot(k.x - q.p.x, k.z - q.p.z) < q.T.r + 10); if (m || q.t * q.T.v > 420 || pared(q.p)) { if (m) { HX.hiere(m, 16 * q.g, q.d.x, q.d.z, q.g); if (E.pz.filo && q.g > 1.2) { const e = { fuego: ['arde', 1.6], hielo: ['hielo', 1], rayo: ['rayo', 1], veneno: ['toxico', 2.4], grieta: ['alma', 1.6] }[E.pz.filo]; if (e) HX.pon(m, ...e); } E.golpes++; E.carg = Math.min(1, E.carg + .12); } revienta(q.p, q.col, q.c2, q.g); proy.splice(i, 1); } }
   for (const e of estelas) { for (const q of e.cola) q.t += dt; e.cola = e.cola.filter(q => q.t < DE).slice(0, NE); e.m.visible = e.cola.length > 1; if (!e.m.visible) continue; for (let i = 0; i < NE; i++) { const q = e.cola[Math.min(i, e.cola.length - 1)]; e.P.set([q.a.x, q.a.y, q.a.z, q.b.x, q.b.y, q.b.z], i * 6); e.A[i * 2] = e.A[i * 2 + 1] = i < e.cola.length ? 1 - q.t / DE : 0; } e.g.attributes.position.needsUpdate = e.g.attributes.a.needsUpdate = true; } }
-const HX = crea({ sc, E, SUMA, piso, az, parte, aro, chispa, tras, lu, con, marcoDe, toca: (...a) => toca(...a), demo: () => false, tiembla: k => J.tiembla(k), pausa: t => { E.A.pausa = t; }, reaccion: (k, q) => J.reaccion(reac[k][0], k, q.e),
+const HX = crea({ sc, E, SUMA, piso, az, parte, aro, chispa, tras, lu, con, marcoDe, toca: (...a) => toca(...a), demo: () => false, tiembla: k => J.tiembla(k), tiron: (...a) => J.tiron?.(...a), lento: (...a) => J.lento?.(...a), suena: k => J.sueA?.(k), pausa: t => { E.A.pausa = t; }, reaccion: (k, q) => J.reaccion(reac[k][0], k, q.e),
   hiere: (q, d, x, z, k = 1) => { toca(q, x, z, k); J.dano(q.e, d, x, z, k, q); if (q.e.est === 'muere') { q.muerto = .001; if (conPoder('muerte')) HX.poder(E.ropa, q); } else if (E.pz.g === 'Armas' && E.A?.W.tiro) E.carg = Math.min(1, E.carg + .03); },
   ecos: dt => ecosG(dt) });
 HX.reacciona = true;
