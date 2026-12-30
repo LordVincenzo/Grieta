@@ -37,8 +37,8 @@ export async function carga(id) {
     const pal = new Float32Array(256 * 2 * 4); j.pal.forEach((c, i) => { for (let q = 0; q < 3; q++) pal[i * 4 + q] = Math.pow(c[q] / 255, 2.2); pal[i * 4 + 3] = c[3] / 80; pal[(256 + i) * 4] = c[4]; });
     const t = new THREE.DataTexture(pal, 256, 2, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true;
     const g = new THREE.InstancedBufferGeometry(); g.index = quad.index; g.setAttribute('position', quad.attributes.position); 'abc'.split('').forEach((k, i) => g.setAttribute(k, new THREE.InstancedBufferAttribute(A[i], 4, false))); g.instanceCount = n;
-    let y0 = 1e9, y1 = -1e9; for (let i = 0; i < n; i++) { const y = P[n + i]; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-    return { id, n, g, pal: t, org: j.o, esc: j.s, y0: (j.o[1] + y0) / j.s, y1: (j.o[1] + y1 + 1) / j.s };
+    let y0 = 1e9, y1 = -1e9, x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < n; i++) { const x9 = P[i], z9 = P[2 * n + i]; if (x9 < x0) x0 = x9; if (x9 > x1) x1 = x9; if (z9 < z0) z0 = z9; if (z9 > z1) z1 = z9; const y = P[n + i]; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    return { id, n, g, pal: t, org: j.o, esc: j.s, y0: (j.o[1] + y0) / j.s, y1: (j.o[1] + y1 + 1) / j.s, x0: (j.o[0] + x0) / j.s, x1: (j.o[0] + x1 + 1) / j.s, z0: (j.o[2] + z0) / j.s, z1: (j.o[2] + z1 + 1) / j.s };
   })(); cache.set(id, pr); pr.catch(() => cache.delete(id)); return pr;
 }
 export class Modelo {
