@@ -12,7 +12,7 @@ export const FORMAN = {
   lumbra: [['Buzo de Altura', 'Aletas mayores, dientes en los hombros y luces por toda la capa'], ['Boca del Hondo', 'Las fauces abiertas a la espalda y dos tentáculos con farol. El dash sale con un chorro y un banco de peces']],
   bordon: [['Campanero', 'Runas al rojo, campanitas en la cintura y alas de bronce en el casco'], ['Campanero Mayor', 'El sello de bronce y la gran campana a la espalda. El dash deja dos campanas en el camino']],
   velmora: [['Rey del Eclipse', 'Todo el bronce se vuelve oro: corona con cuernos, hombreras mayores, cuello de fiera y una capa que arde'], ['Dios del Eclipse', 'El eclipse entero ardiendo en la capa, corona y hombreras colosales, la obsidiana agrietada de luz y el eclipse ardiendo a sus pies']] };
-export const ropaN = { v: 1 };
+export const ropaN = { v: 1 }, formaN = { v: 1 };
 export const sufijo = ropa => FORMAN[ropa] && ropaN.v > 1 ? '_' + Math.min(3, ropaN.v) : '';
 export const auras = T => { const { E, H, V3, S, C, PI, az, PAL, raya, con, parte, vivo } = T; let t = 0; const LU = PAL.luz;
   // partícula suelta alrededor del cuerpo: radio, altura, empuje hacia arriba
