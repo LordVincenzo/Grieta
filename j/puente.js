@@ -20,7 +20,7 @@ import { MINI } from './mini.js';
 Modelo.sombra = true;
 export const U = 43, grupo = new THREE.Group(); grupo.scale.setScalar(1 / U); const sc = grupo, piso = { position: new THREE.Vector3() }, negro = new Map();
 const V3 = THREE.Vector3, hx = c => { const f = v => Math.pow(v / 255, 2.2); return new V3(f(c >> 16 & 255), f(c >> 8 & 255), f(c & 255)); }, az = (a = 1, b = 0) => b + Math.random() * (a - b), quieto = { matches: false };
-export const foto = id => MINI[id] || `i/${id}.webp${!/vercel\.app|localhost/.test(globalThis.location?.host) ? '' : '?v=e6d39b'}`;
+export const foto = id => MINI[id] || `i/${id}.webp${!/vercel\.app|localhost/.test(globalThis.location?.host) ? '' : '?v=0d5c9d'}`;
 // lo que el juego conecta: daño, mundo, sonido
 export const J = { dano: () => {}, mover: () => {}, golpe: () => {}, tiro: () => {}, choca: () => false, reaccion: () => {}, suena: () => {}, tiembla: () => {}, critica: () => {} };
 const MOV = ['Quieta', 'Correr', 'Combo', 'Pegar corriendo', 'Esquivar', 'Manejar'], ESP = ['Sola', ...MOV], arma = (id, n, d, bg, rc, col, c2) => ({ id, n, g: 'Armas', d, bg, rc, col, c2, a: ESP });
