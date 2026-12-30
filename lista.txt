@@ -1,4 +1,4 @@
-v|60|1.43|Árbol de habilidades nuevo, de todo el personaje: siete ramas para armar tu estilo\nTe devolvimos todos los puntos: repártelos como quieras, y en el campamento se cambian gratis\nHabilidades que cambian el juego: doble esquive, onda final, eco elemental, segunda vida y más\nDespués del nivel 40 sigues ganando puntos
+v|61|1.44|Los mundos ya no se quedan atrás: miden tu fuerza real, con críticos, rapidez y árbol\nSi vas sobrado llegan más enemigos, atacan más a la vez y más seguido\nCon buen equipo sigues ganando más rápido, pero ya no cae todo de un golpe
 65ace98f9b244365129d1c3a287310f00736687b9de8f3958470d6cf49dbff1e 52844 actores.js
 6c9374ebccc1c1f46838eb95ca7b450d153d094dac098416b4e337eb47d7e426 397183 ahora.jpg
 95f4038b123a2ab2bf4c5c1f095a8e660b843abcc3dde57a2713170e13a24f89 10929 alas.js
@@ -17,11 +17,11 @@ d5afa3c98d693a8a4e8d370eb563ab4f7398a32f429cbef75cf2051f6efbe963 8550 esquiva.js
 ba0919f345ed0edab1eee198313ba508b8c7a95e2809bd157671a2f492eacc3c 221498 index.html
 12a0a42d777792560fd3423250d49485a4150f249ae7b02f25ff433f3738e471 7409 islas.js
 8b15ce91f6ae9b8ad07ec8e1b5bb34ef0556cd7eba1c3d8d8d3d3bdacb110097 59749 jefes.js
-22c40a4c519de30aacb3c74567ee36bfab1f90072bba379166f93f85f4442db2 580179 juego.js
+21de439c855951baaacd87fcacffa247840373b9ef883f0496bf011223c41fc8 581456 juego.js
 cfde0f31608e1cf3990f2de907e563fad83c7a2319f62f3834679759c5113f50 16336 mapa3.js
 c957776eafe848477921d1c29d1d9d5bbc622b8be189e3683a427b6d6df85909 152253 mini.js
 22be479dd7c0b6fe1869b01068051aacaaa092f8e4a25fc7f7e9a4791c04f77b 24591 modelo.js
-723b5832fd0c08d1e94cad9ff674598d5c8c8298312db3a93bf8e0e9e709565b 221806 muestra.html
+afc8bac9694849e0ec779d0c19bccf8f3a73604e96d432232520237c75e17aef 221806 muestra.html
 fd1402e88402d978022c176888413a1586ae8922069e189965231379fc1ccbf3 70769 mundo.js
 5f3485e5da0f6306b8b912aafad2e277f825a382af194e081af062f1636ad4e6 92196 mundo0.jpg
 454df2d2be5bd6e691ee69cc51ba46f016e52c33e20e06e014e822ed73334dbf 85388 mundo1.jpg
@@ -42,7 +42,7 @@ f9bb9493bbdf0f60100ca447e6e45f910ded053caa6b038288ab128e45e96699 11141 susano.js
 d33b0bee1123febe036c58683802d42c6126d259b9247560a3846633eb24a634 53034 velhab.js
 db1b4a7e3bf3bac9f2f4836569259b4434795af9855b2c241c6ff4ecf20b7727 11865 velq.js
 7772ca49032d5f849cf4960b7d932d74385defc40aa7f0fccafb7a0a6b416cfd 19210 velq_p.js
-9bcecc58964a97af9c8fac18f203238004290d9515e5c874f9af1170898a6a1f 22848 visor.js
+86757b508dd79c92ba977f29f5f80c15f6683528f2d5b5c9cddc58fd55583ac6 22848 visor.js
 f0633281f8ae108e6cf1d9a52bbbd276793ca7df155758a9acce999a35baf461 10236 i/arcanista.webp
 3c6fca45c8f70a7a23c905f2bcd9df40615a06bc367e1d2dc425ad0e0fa244fc 2750 i/arco_bordon.webp
 01b1c0f8d8abb2756cb9a42de51d205b0cf4d7dbb101abadec678957611dfefb 3136 i/arco_lumbra.webp
