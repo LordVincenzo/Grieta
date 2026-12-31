@@ -1,4 +1,4 @@
-v|70|1.53|Mapas con forma propia: cañón, río, fortaleza, caracol y camino largo.\nCada salida trae tres formas distintas; las islas salen solo a veces.\nMapa de destino más claro: se ve completo y dice qué forma te toca.\nLas barreras de los pasos ahora solo aparecen durante la pelea.
+v|71|1.54|El aviso de rango ya se quita solo al subir la armadura o el arma.\nLa grieta (el otro lado) ahora sí es peligrosa: llegan en grupo, desde el principio, y pegan más mientras más te quedes.\nTu armadura sigue ayudando, pero ya no te vuelve intocable en Grietas de tu rango, del día, Sin fin y en pareja.
 65ace98f9b244365129d1c3a287310f00736687b9de8f3958470d6cf49dbff1e 52844 actores.js
 6c9374ebccc1c1f46838eb95ca7b450d153d094dac098416b4e337eb47d7e426 397183 ahora.jpg
 95f4038b123a2ab2bf4c5c1f095a8e660b843abcc3dde57a2713170e13a24f89 10929 alas.js
@@ -17,11 +17,11 @@ bbda58f41c17bd2d063bb6863ef37e33d0773e40b7ea28ad24744f61531f76d8 109365 habil.js
 2ed90f0b22011098cb962c2902f25409318cf6ce15861e0a5ec7b4248696b68d 223718 index.html
 9278539eff9ad8b68fc1efad10278c80c19d937f26613d43af3bc616f780de33 8236 islas.js
 ebba5df2c3ad076cc0b6758402bb42b6cba7e769df79992a522962bb8b07da08 68655 jefes.js
-9c2185942edc98fa472054f586ba9d61c794c41e658b9d5b8b2ec589daef8d73 622726 juego.js
+15ec3f308bcbd98233932243daeee6cafb076a985b1a6577fccf117d24118af2 623252 juego.js
 94d340dce4f28d1e472a0f785e0d838e09d21d0597729826b8be51474acbc5ec 20522 mapa3.js
 478743d7d73e111bce5bcc9c734f3372b5d3b835c9adfeffa054bdf14b28313f 58228 mini.js
 5c7a6bd5709f484b59ccbb750bb1e31d80e88d27ded787029d4e4f883ab8b32a 31432 modelo.js
-ac9dd1768763ee5ad5d8a63593243ea4ef7faa31f8910f103cc1367f1e83094d 224026 muestra.html
+02437b50c1f6fe3bb02f2ac4a5efdc1cb3b4f23beeb55f3ce498c4d8fc4b51e3 224026 muestra.html
 567c13905d0d159f367b0e3912768ea4dc4aa067297d9ca4c227cdf158b3c828 72079 mundo.js
 5f3485e5da0f6306b8b912aafad2e277f825a382af194e081af062f1636ad4e6 92196 mundo0.jpg
 454df2d2be5bd6e691ee69cc51ba46f016e52c33e20e06e014e822ed73334dbf 85388 mundo1.jpg
@@ -42,7 +42,7 @@ f9bb9493bbdf0f60100ca447e6e45f910ded053caa6b038288ab128e45e96699 11141 susano.js
 d33b0bee1123febe036c58683802d42c6126d259b9247560a3846633eb24a634 53034 velhab.js
 db1b4a7e3bf3bac9f2f4836569259b4434795af9855b2c241c6ff4ecf20b7727 11865 velq.js
 7772ca49032d5f849cf4960b7d932d74385defc40aa7f0fccafb7a0a6b416cfd 19210 velq_p.js
-bf1957d7a6db745a0dcb0c98937141419ffecf41d4e545b334e3abc5259757fd 22848 visor.js
+964d47d00091e8be71f343733abf19068d1fd68a585c4f03a987998b4a691c6b 22848 visor.js
 f0633281f8ae108e6cf1d9a52bbbd276793ca7df155758a9acce999a35baf461 10236 i/arcanista.webp
 9ebd56d83168cbfecd78ec568ef5b6257ef8f5ae860dda9d8a44779a04680e04 3528 i/arco_acero.webp
 da424df44576469744f17dba5edf68b75db36b66ce432a7b878cfa6778bd133c 4458 i/arco_bordon.webp
