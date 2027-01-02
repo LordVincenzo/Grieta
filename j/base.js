@@ -47,15 +47,24 @@ export class Bloques {
     g.setIndex(this.i); return g;
   }
 }
-export const G = { t: { value: 0 }, flama: { value: 1 }, heroe: { value: new THREE.Vector3() }, borde: { value: new THREE.Color(1.0, 0.62, 0.38) } };
+export const G = { t: { value: 0 }, flama: { value: 1 }, heroe: { value: new THREE.Vector3() }, resto: { value: new THREE.Vector4(0, 0, 0, 0) }, borde: { value: new THREE.Color(1.0, 0.62, 0.38) } };
 export function matBloque(estatico) {
-  const m = new THREE.MeshStandardMaterial({ vertexColors: true, envMapIntensity: 0.9 }); const U = m.userData = { flash: { value: new THREE.Color(0, 0, 0) }, local: { value: new THREE.Color(0, 0, 0) }, brillo: { value: 1 } };
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, envMapIntensity: 0.9 }); const U = m.userData = { flash: { value: new THREE.Color(0, 0, 0) }, local: { value: new THREE.Color(0, 0, 0) }, brillo: { value: 1 } }; if (!estatico) { U.gol = { value: new THREE.Vector3() }; U.golk = { value: new THREE.Vector4(0, 1, 0, 0) }; }
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { uFlash: U.flash, uLocal: U.local, uBri: U.brillo, uFl: G.flama, uBorde: G.borde });
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aM; varying vec3 vM; ' + (estatico ? 'attribute vec3 aL; varying vec3 vL;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\nvM = aM; ' + (estatico ? 'vL = aL;' : ''));
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vM; uniform vec3 uFlash, uLocal, uBorde; uniform float uFl, uBri; ' + (estatico ? 'varying vec3 vL;' : ''))
+    Object.assign(s.uniforms, { uFlash: U.flash, uLocal: U.local, uBri: U.brillo, uFl: G.flama, uBorde: G.borde, uH: G.heroe }); if (!estatico) { s.uniforms.gol = U.gol; s.uniforms.golk = U.golk; }
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aM; varying vec3 vM; ' + (estatico ? 'attribute vec3 aL; varying vec3 vL, vW9;' : '')).replace('#include <begin_vertex>', '#include <begin_vertex>\nvM = aM; ' + (estatico ? 'vL = aL; vec4 w9 = vec4(transformed, 1.);\n#ifdef USE_INSTANCING\nw9 = instanceMatrix * w9;\n#endif\nvW9 = (modelMatrix * w9).xyz;' : ''));
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vM; uniform vec3 uFlash, uLocal, uBorde; uniform float uFl, uBri; ' + (estatico ? 'varying vec3 vL, vW9; uniform vec3 uH;' : 'uniform vec3 gol; uniform vec4 golk;'))
+      .replace('#include <color_fragment>', '#include <color_fragment>' + (estatico ? '\nvec3 dH = vW9 - uH - vec3(0.,.9,0.); vec3 cH = vec3(.512,.69,.512); float tH = dot(dH, cH); if (tH > .9 && vW9.y > uH.y + .7) { float pH = length(dH - cH*tH); float q = fract(52.98*fract(dot(floor(gl_FragCoord.xy*.5), vec2(.0671,.00584)))); if (q > smoothstep(1.1, 2.4, pH) + .22) discard; }' : ''))
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vM.y;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vM.x;')
-      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * vM.z * uBri + diffuseColor.rgb * ' + (estatico ? 'vL * uFl' : 'uLocal * uFl') + ' + uFlash;' + (estatico ? '' : ' float rimF = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 2.6); totalEmissiveRadiance += uBorde * rimF * (0.35 + diffuseColor.rgb) * (0.35 + 0.65 * saturate(normal.y + 0.35));'));
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * vM.z * uBri + diffuseColor.rgb * ' + (estatico ? 'vL * uFl' : 'uLocal * uFl') + ' + uFlash;' + (estatico ? '' : ' float rimF = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 2.6); totalEmissiveRadiance += uBorde * rimF * (0.35 + diffuseColor.rgb) * (0.35 + 0.65 * saturate(normal.y + 0.35)); if (golk.x + golk.w > .003) { float d9 = distance(-vViewPosition, (viewMatrix * vec4(gol, 1.)).xyz); float s9 = 1. - smoothstep(0., golk.y, d9), a9 = smoothstep(golk.y * .2, 0., abs(d9 - golk.z)) * golk.w, r9 = pow(1. - max(dot(normal, normalize(vViewPosition)), 0.), 2.5) * (1. - smoothstep(4., 9., d9)); totalEmissiveRadiance += (diffuseColor.rgb * 1.5 + .22) * vec3(1., .88, .62) * (s9 * golk.x * 2.4 + a9 * .8) + (diffuseColor.rgb * .6 + .4) * vec3(1., .93, .76) * r9 * golk.x * 2.6; }'));
   };
   m.customProgramCacheKey = () => estatico ? 'bloqueE' : 'bloqueD'; return m;
+}
+/* detalle del pasto: hongo o piedrita. a, b, c: tres azares de 0 a 1 */
+const HON9 = { cumbre: [0xcfd6dc, 0x6d7f96, 0x8a97a6, 0x59677c], forja: [0xa89a8c, 0x86664e, 0x9c8068, 0x6a5650], reverso: [0xa4a6ba, 0x555a7e, 0x6c7092, 0x434866], pradera: [0xd6c8aa, 0x8a5c36, 0xa67c4c, 0x70503a] };
+export function brote9(B, W, x, y, z, a, b, c, tallo) {
+  if (W.n === 'Jardines del revés' || W.due === 'velmora') { const h = 0.26 + a * 0.2; B.b(x, y + h / 2, z, 0.045, h, 0.045, tallo, { b: 0.01 }).b(x, y + h, z, 0.17, 0.1, 0.17, W.flor[Math.floor(b * 4)], { b: 0.03, e: 0.12, ry: c * 90 }); return; }
+  if (b > 0.62) { const s = 0.15 + a * 0.13; B.b(x, y + s * 0.26, z, s * 1.25, s * 0.75, s, W.roca[1 + Math.floor((b - 0.62) / 0.38 * 3) % 3], { b: 0.05, ry: c * 90 }); return; }
+  const P = HON9[W.id] || HON9.pradera, h = 0.15 + a * 0.17, s = 0.2 + a * 0.12, q = new THREE.Color(P[1 + Math.floor(b / 0.62 * 3) % 3]).lerp(new THREE.Color(W.tierra[2]), 0.22).getHex();
+  B.b(x, y + h / 2, z, 0.085, h, 0.085, P[0], { b: 0.02 }).b(x, y + h + 0.03, z, s, 0.12, s, q, { b: 0.05, t: 0.62, ry: c * 90 });
 }

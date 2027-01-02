@@ -15,7 +15,17 @@ async function lee(c) {
   return { ...JSON.parse(await new Response(r.stream).text()), e: marca(r.blob.etag) };
 }
 
+// La app 1.54 solo deja pasar esta dirección: por aquí baja, la primera vez que la necesita, la música de jefes que no viaja en la actualización (carpeta g/, cada archivo se llama como su huella y nunca cambia)
+async function manda(f, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  const r = /^[0-9a-f]{16}\.ogg$/.test(f) ? await fetch('https://grieta.vercel.app/g/' + f) : null;
+  if (!r || !r.ok) { res.setHeader('Cache-Control', 'no-store'); return res.status(404).end(); }
+  res.setHeader('Cache-Control', 'public, max-age=31536000, s-maxage=31536000, immutable'); res.setHeader('Content-Type', 'audio/ogg');
+  return res.status(200).send(Buffer.from(await r.arrayBuffer()));
+}
+
 export default async function nube(req, res) {
+  if (req.method === 'GET' && typeof req.query?.f === 'string') { try { return await manda(req.query.f, res); } catch (x) { console.error('manda', x && x.message); res.setHeader('Cache-Control', 'no-store'); return res.status(502).end(); } }
   if (req.headers.origin === APP) { res.setHeader('Access-Control-Allow-Origin', APP); res.setHeader('Vary', 'Origin'); res.setHeader('Access-Control-Allow-Headers', 'content-type'); res.setHeader('Access-Control-Allow-Methods', 'POST'); res.setHeader('Access-Control-Max-Age', '86400'); }
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'OPTIONS') return res.status(204).end();
